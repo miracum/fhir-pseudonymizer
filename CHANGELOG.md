@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.1](https://github.com/miracum/fhir-pseudonymizer/compare/v3.3.0...v3.3.1) (2026-11-29)
+
+
+### Documentation
+
+* document security model ([#490](https://github.com/miracum/fhir-pseudonymizer/issues/490)) ([0c86460](https://github.com/miracum/fhir-pseudonymizer/commit/0c86460699b2539d550ec4ce5c2c8929b8784c9a))
+
 ## [3.3.0](https://github.com/miracum/fhir-pseudonymizer/compare/v3.2.0...v3.3.0) (2026-11-20)
 
 
