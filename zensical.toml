@@ -36,6 +36,7 @@ nav = [
   { "Operations" = [
     { "Configuration reference" = "configuration.md" },
     { "Observability" = "observability.md" },
+    { "Security" = "security.md" },
     { "Image verification" = "image-verification.md" },
   ] },
   { "Performance" = "performance.md" },
