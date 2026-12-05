@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795958901511,
+  "lastUpdate": 1796504222283,
   "repoUrl": "https://github.com/miracum/fhir-pseudonymizer",
   "entries": {
     "Benchmark": [
@@ -8814,6 +8814,144 @@ window.BENCHMARK_DATA = {
             "value": 239300474,
             "unit": "ns",
             "range": "± 16589178.608676832"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "chgl@users.noreply.github.com",
+            "name": "chgl",
+            "username": "chgl"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "32093f8a7d34bdeb34f5224ecfdc53378d796a65",
+          "message": "fix: document and support way to configure longer keys (#492)",
+          "timestamp": "2026-12-05T21:52:27+01:00",
+          "tree_id": "5f257a8441ba00d16b47ec9db3179ed329e34ed2",
+          "url": "https://github.com/miracum/fhir-pseudonymizer/commit/32093f8a7d34bdeb34f5224ecfdc53378d796a65"
+        },
+        "date": 1796504221568,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizationBenchmarks.AnonymizeLargeBundleWithComplexConfig",
+            "value": 116247652.18571427,
+            "unit": "ns",
+            "range": "± 903672.8062142892"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseAnonymizationYamlFromString",
+            "value": 1712143.467578125,
+            "unit": "ns",
+            "range": "± 18615.267177784277"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Encrypt",
+            "value": 2661.101262664795,
+            "unit": "ns",
+            "range": "± 19.869893522335534"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.HmacSha256",
+            "value": 1393.4335074106853,
+            "unit": "ns",
+            "range": "± 10.358671738819156"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseHipaaAnonymizationYamlFromString",
+            "value": 20967688.447916668,
+            "unit": "ns",
+            "range": "± 364055.5741202597"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Decrypt",
+            "value": 1844.432237625122,
+            "unit": "ns",
+            "range": "± 7.244244969442202"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.Blake3",
+            "value": 304.98929796218874,
+            "unit": "ns",
+            "range": "± 2.0188704386371166"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 793776335.6666666,
+            "unit": "ns",
+            "range": "± 1160549.0642305189"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 1940855509.3333333,
+            "unit": "ns",
+            "range": "± 12452455.742423754"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 808806410.6666666,
+            "unit": "ns",
+            "range": "± 6569645.690121906"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 2077327504.3333333,
+            "unit": "ns",
+            "range": "± 1540007.5741376514"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 823414341.3333334,
+            "unit": "ns",
+            "range": "± 22206118.559967123"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 1493486473,
+            "unit": "ns",
+            "range": "± 22080743.062431052"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 110076475,
+            "unit": "ns",
+            "range": "± 4537248.755154714"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 395359675.6666667,
+            "unit": "ns",
+            "range": "± 6923017.1473144805"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 114759738.33333333,
+            "unit": "ns",
+            "range": "± 16779924.096083906"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 458571320.3333333,
+            "unit": "ns",
+            "range": "± 5342877.646536306"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 111367564.66666667,
+            "unit": "ns",
+            "range": "± 17998028.340772893"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 255731868,
+            "unit": "ns",
+            "range": "± 5980564.652063632"
           }
         ]
       }
