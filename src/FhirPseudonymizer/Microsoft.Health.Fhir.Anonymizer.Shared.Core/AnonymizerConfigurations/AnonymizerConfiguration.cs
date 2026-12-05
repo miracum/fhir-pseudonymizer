@@ -1,4 +1,5 @@
 using System.Runtime.Serialization;
+using System.Security.Cryptography;
 
 namespace Microsoft.Health.Fhir.Anonymizer.Core.AnonymizerConfigurations
 {
@@ -6,13 +7,14 @@ namespace Microsoft.Health.Fhir.Anonymizer.Core.AnonymizerConfigurations
     public class AnonymizerConfiguration
     {
         // Static default keys to provide the same default keys for all engine instances - one
-        // each, so that HMAC and AES never share a key. 32 hex characters are exactly the 32 bytes
-        // a statically-set encryptKey has to be.
-        private static readonly Lazy<string> s_defaultCryptoHashKey = new Lazy<string>(() =>
-            Guid.NewGuid().ToString("N")
+        // each, so that HMAC and AES never share a key. 256 random bits as 64 hex characters,
+        // which a statically-set encryptKey is decoded from (see StaticEncryptKey). Not a
+        // GUID's 122 random bits, which would leave the AES-256 key well short of its strength.
+        private static readonly Lazy<string> s_defaultCryptoHashKey = new(() =>
+            RandomNumberGenerator.GetHexString(StaticEncryptKey.HexLength, lowercase: true)
         );
-        private static readonly Lazy<string> s_defaultEncryptKey = new Lazy<string>(() =>
-            Guid.NewGuid().ToString("N")
+        private static readonly Lazy<string> s_defaultEncryptKey = new(() =>
+            RandomNumberGenerator.GetHexString(StaticEncryptKey.HexLength, lowercase: true)
         );
 
         [DataMember(Name = "fhirVersion")]

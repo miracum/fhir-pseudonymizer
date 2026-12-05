@@ -121,7 +121,7 @@ namespace Microsoft.Health.Fhir.Anonymizer.Core.Utility
             hasher.Update(Encoding.UTF8.GetBytes(input));
             hasher.Finalize(destination);
         }
-    
+
         /// <summary>
         ///     Turns a hash of at least 16 bytes into an RFC 9562 version 8 (custom) UUID string,
         ///     like the name-based example in RFC 9562 Appendix B.2. Sets the version and variant

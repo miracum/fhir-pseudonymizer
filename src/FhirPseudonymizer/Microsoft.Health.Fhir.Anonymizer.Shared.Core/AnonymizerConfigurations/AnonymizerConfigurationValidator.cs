@@ -10,9 +10,6 @@ namespace Microsoft.Health.Fhir.Anonymizer.Core.AnonymizerConfigurations
         // key size.
         public const int MinimumKeyLengthInBytes = 32;
 
-        // AES-256 - AES would also take 16 or 24 bytes, but those fall below the minimum above.
-        public const int StaticEncryptKeyLengthInBytes = 32;
-
         private readonly ILogger _logger =
             AnonymizerLogging.CreateLogger<AnonymizerConfigurationValidator>();
 
@@ -124,27 +121,18 @@ namespace Microsoft.Health.Fhir.Anonymizer.Core.AnonymizerConfigurations
         }
 
         /// <summary>
-        ///     Rejects an encryptKey that isn't exactly <see cref="StaticEncryptKeyLengthInBytes" />
-        ///     (as UTF-8). Only meant for the fully resolved key, and only if it's used as the AES
-        ///     key as-is - not if it's the master key a key derivation context derives it from.
+        ///     Rejects an encryptKey in none of the forms <see cref="StaticEncryptKey" /> accepts.
+        ///     Only meant for the fully resolved key, and only if it's used as the AES key as-is -
+        ///     not if it's the master key a key derivation context derives it from.
         /// </summary>
-        public void ValidateStaticEncryptKeySize(string encryptKey)
+        public void ValidateStaticEncryptKey(string encryptKey)
         {
             if (string.IsNullOrEmpty(encryptKey))
             {
                 return;
             }
 
-            var keyLengthInBytes = Encoding.UTF8.GetByteCount(encryptKey);
-            if (keyLengthInBytes != StaticEncryptKeyLengthInBytes)
-            {
-                throw new AnonymizerConfigurationErrorsException(
-                    $"The configured encryptKey is {keyLengthInBytes} bytes long, but is used as the AES-256 key as-is, "
-                        + $"so it must be exactly {StaticEncryptKeyLengthInBytes} bytes. Use a randomly generated key "
-                        + "instead, e.g. from `openssl rand -base64 24`, or set a key derivation context to derive "
-                        + "the AES key from it."
-                );
-            }
+            StaticEncryptKey.Decode(encryptKey);
         }
 
         /// <summary>
@@ -156,8 +144,7 @@ namespace Microsoft.Health.Fhir.Anonymizer.Core.AnonymizerConfigurations
         public void ValidateKeyLengths(ParameterConfiguration parameters)
         {
             ValidateKeyLength(parameters?.CryptoHashKey, "cryptoHashKey", "openssl rand -hex 32");
-            // 32 characters, the exact length a statically-set encryptKey has to be.
-            ValidateKeyLength(parameters?.EncryptKey, "encryptKey", "openssl rand -base64 24");
+            ValidateKeyLength(parameters?.EncryptKey, "encryptKey", "openssl rand -hex 32");
         }
 
         private static void ValidateKeyLength(string key, string keyName, string generateCommand)

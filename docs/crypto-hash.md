@@ -147,22 +147,36 @@ each.
     `cryptoHashKey`/`Anonymization__CryptoHashKey` and `encryptKey`/`Anonymization__EncryptKey`
     should each be a randomly generated 32-byte (256-bit) secret. This matches the key size
     HMAC-SHA256 and AES-256 are designed for, whether used directly or as the HKDF master key
-    when a key derivation context is set. Generate them with:
+    when a key derivation context is set. Generate each of them with:
 
     ```sh
     openssl rand -hex 32
     ```
 
-    Note that unlike `cryptoHashKey`, a statically-set `encryptKey` must be _exactly_ 32 bytes
-    (AES-256): it's used as the AES key as-is, AES rejects anything longer, and anything shorter
-    is rejected as too short (see below). Generate it with `openssl rand -base64 24` instead,
-    which is exactly 32 characters long. A derived `encryptKey` (via a key derivation context)
-    doesn't have this restriction on the master key, since the derived output is always 32 bytes.
-
 A configured `cryptoHashKey` or `encryptKey` - wherever it's set, and whether it's used directly
 or as a master key - must be at least 32 bytes long (as UTF-8). Otherwise, the service fails to
 start, or, for a config sent along with a request, rejects that request. Only the length is
 checked, not how the key was generated, so still generate it as shown above.
+
+Without a key derivation context, `encryptKey` is used as the AES-256 key as-is, so it must be in
+one of these forms:
+
+| Form                      | Generated with            | Used as the AES key                |
+| ------------------------- | ------------------------- | ---------------------------------- |
+| 64 hex characters         | `openssl rand -hex 32`    | the 32 bytes it decodes to         |
+| 44 base64 characters      | `openssl rand -base64 32` | the 32 bytes it decodes to         |
+| exactly 32 bytes as UTF-8 | `openssl rand -base64 24` | its UTF-8 bytes, for existing keys |
+
+The last form used to be the only one accepted and keeps working, so values encrypted with such a
+key can still be decrypted. Since it's made of printable characters, though, it can't carry the
+full 256 bits of randomness an AES-256 key is meant to have: one generated with
+`openssl rand -base64 24` has 192. That's far beyond what can be brute-forced today, but short of the
+margin AES-256 is chosen for. Use one of the encoded forms for new keys. Switching an existing key to a new one means that values encrypted with the old one
+can no longer be decrypted, so keep the old key for as long as data encrypted with it needs to be
+re-identified.
+
+A master key used with a key derivation context is never decoded: whatever it looks like, its
+UTF-8 bytes are the HKDF input, so keys derived from it don't change.
 
 If no key is set at all, a random one is generated on every start instead, so hashes won't be
 the same, and encrypted values can't be decrypted, across restarts or replicas.

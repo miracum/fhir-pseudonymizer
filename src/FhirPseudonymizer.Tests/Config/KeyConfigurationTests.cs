@@ -9,6 +9,11 @@ public class KeyConfigurationTests
 {
     private const string LongEncryptKey = TestKeys.EncryptKey + TestKeys.OtherEncryptKey;
 
+    // These keys are public, so they must never be used for anything but tests.
+    private const string HexEncryptKey =
+        "3f8a1c9e5b7d2f4061a8c3e9b5d7f2041c6e8a3b5d9f7e2c4a6b8d0f1e3c5a79";
+    private const string Base64EncryptKey = "wD8m1sVq3kZx7Jt0YbN4rPc6LfHu2Ea9GiKo5TnXyM8=";
+
     private const string ConfigWithoutKeys = """
         fhirVersion: R4
         fhirPathRules:
@@ -73,10 +78,109 @@ public class KeyConfigurationTests
 
         var encryptKey = configManager.GetEncryptKeyBytes();
         encryptKey.Should().HaveCount(32);
-        Encoding
-            .UTF8.GetString(encryptKey)
+        Convert
+            .ToHexStringLower(encryptKey)
             .Should()
             .NotBe(configManager.GetParameterConfiguration().CryptoHashKey);
+    }
+
+    [Fact]
+    public void CreateFromYamlConfigString_WithoutKeys_ShouldGenerateKeysWith256RandomBits()
+    {
+        var parameters = AnonymizerConfigurationManager
+            .CreateFromYamlConfigString(ConfigWithoutKeys, new AnonymizationConfig())
+            .GetParameterConfiguration();
+
+        // 64 hex characters, not a GUID's 32 with only 122 random bits
+        parameters.CryptoHashKey.Should().MatchRegex("^[0-9a-f]{64}$");
+        parameters.EncryptKey.Should().MatchRegex("^[0-9a-f]{64}$");
+    }
+
+    [Theory]
+    // `openssl rand -hex 32`
+    [InlineData(HexEncryptKey)]
+    [InlineData("8D2C7E1F0A3B4C5D6E7F8091A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5")]
+    public void GetEncryptKeyBytes_WithStaticHexEncryptKey_ShouldReturnTheDecodedKey(
+        string encryptKey
+    )
+    {
+        var configManager = AnonymizerConfigurationManager.CreateFromYamlConfigString(
+            ConfigWithKey("encryptKey", encryptKey)
+        );
+
+        configManager.GetEncryptKeyBytes().Should().Equal(Convert.FromHexString(encryptKey));
+    }
+
+    [Fact]
+    public void GetEncryptKeyBytes_WithStaticBase64EncryptKey_ShouldReturnTheDecodedKey()
+    {
+        var configManager = AnonymizerConfigurationManager.CreateFromYamlConfigString(
+            ConfigWithKey("encryptKey", Base64EncryptKey)
+        );
+
+        configManager
+            .GetEncryptKeyBytes()
+            .Should()
+            .Equal(Convert.FromBase64String(Base64EncryptKey));
+    }
+
+    [Fact]
+    public void GetEncryptKeyBytes_WithStatic32ByteEncryptKey_ShouldReturnItsUtf8Bytes()
+    {
+        // Existing keys must keep meaning the same AES key, or values they encrypted could no
+        // longer be decrypted.
+        var configManager = AnonymizerConfigurationManager.CreateFromYamlConfigString(
+            ConfigWithKey("encryptKey", TestKeys.EncryptKey)
+        );
+
+        configManager
+            .GetEncryptKeyBytes()
+            .Should()
+            .Equal(Encoding.UTF8.GetBytes(TestKeys.EncryptKey));
+    }
+
+    [Fact]
+    public void GetEncryptKeyBytes_WithHexMasterKeyAndKeyDerivationContext_ShouldDeriveFromTheUndecodedKey()
+    {
+        // A master key is used as UTF-8, whatever it looks like: decoding it first would change
+        // every key already derived from it.
+        var configManager = AnonymizerConfigurationManager.CreateFromYamlConfigString(
+            ConfigWithoutKeys,
+            new AnonymizationConfig
+            {
+                EncryptKey = HexEncryptKey,
+                KeyDerivationContext = "project-a",
+            }
+        );
+
+        configManager
+            .GetEncryptKeyBytes()
+            .Should()
+            .Equal(KeyDerivation.DeriveEncryptKey(HexEncryptKey, "project-a"));
+    }
+
+    [Theory]
+    // 64 characters, but not hex
+    [InlineData("zz8ff4c0e2d7a1b3f5e9c8d7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7")]
+    // 44 characters, but not base64
+    [InlineData("!wD8m1sVq3kZx7Jt0YbN4rPc6LfHu2Ea9GiKo5TnXyM=")]
+    // 44 base64 characters, but only 31 bytes
+    [InlineData("wD8m1sVq3kZx7Jt0YbN4rPc6LfHu2Ea9GiKo5TnXyA==")]
+    // 33 bytes
+    [InlineData("v4sAGVmJpw8jpParApxtdRTbtZA1Wb6TX")]
+    public void CreateFromYamlConfigString_WithStaticEncryptKeyInNoAcceptedForm_ShouldThrowWithoutIncludingTheKey(
+        string encryptKey
+    )
+    {
+        var act = () =>
+            AnonymizerConfigurationManager.CreateFromYamlConfigString(
+                ConfigWithKey("encryptKey", encryptKey)
+            );
+
+        act.Should()
+            .Throw<AnonymizerConfigurationErrorsException>()
+            .Which.Message.Should()
+            .NotContain(encryptKey);
     }
 
     [Theory]
