@@ -23,7 +23,7 @@
       Version="1.18.0-beta.1"
     />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Ensure.That" Version="10.1.0" />
     <PackageReference Include="MathNet.Numerics" Version="5.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
