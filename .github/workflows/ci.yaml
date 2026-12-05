@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    uses: miracum/.github/.github/workflows/standard-build.yaml@cca0bcc51093bb9292344cdefd5eeff9cf41c973 # v1.32.1
+    uses: miracum/.github/.github/workflows/standard-build.yaml@b1cdbae2ba7b6c3603b4f4f700a31053a84fb058 # v1.33.0
     permissions:
       contents: write
       id-token: write
@@ -71,7 +71,7 @@ jobs:
     needs:
       - build
       - detect-app-changes
-    uses: miracum/.github/.github/workflows/standard-chart-publish.yaml@cca0bcc51093bb9292344cdefd5eeff9cf41c973 # v1.32.1
+    uses: miracum/.github/.github/workflows/standard-chart-publish.yaml@b1cdbae2ba7b6c3603b4f4f700a31053a84fb058 # v1.33.0
     permissions:
       contents: read
       packages: write # to push the chart and its signature/attestation to ghcr.io
@@ -423,7 +423,7 @@ jobs:
             kind-cluster-dump.txt
 
   lint:
-    uses: miracum/.github/.github/workflows/standard-lint.yaml@cca0bcc51093bb9292344cdefd5eeff9cf41c973 # v1.32.1
+    uses: miracum/.github/.github/workflows/standard-lint.yaml@b1cdbae2ba7b6c3603b4f4f700a31053a84fb058 # v1.33.0
     permissions:
       contents: read
       pull-requests: write
@@ -446,7 +446,7 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           # the built site is published from this workflow, so it must not restore anything a
           # pull request run could have written
