@@ -1,4 +1,3 @@
-using System.Text;
 using FhirPseudonymizer.Config;
 using Microsoft.Health.Fhir.Anonymizer.Core.AnonymizerConfigurations;
 using Newtonsoft.Json;
@@ -84,7 +83,7 @@ namespace Microsoft.Health.Fhir.Anonymizer.Core
             {
                 // Only a key used as-is has to be a valid AES key size - a master key can be any
                 // length, since the derived key always is one.
-                _validator.ValidateStaticEncryptKeySize(configuration.Parameters?.EncryptKey);
+                _validator.ValidateStaticEncryptKey(configuration.Parameters?.EncryptKey);
             }
 
             configuration.GenerateDefaultParametersIfNotConfigured();
@@ -179,14 +178,14 @@ namespace Microsoft.Health.Fhir.Anonymizer.Core
 
         /// <summary>
         ///     The AES key for the encrypt/decrypt methods, as raw bytes. Returns the derived
-        ///     key (from KeyDerivationContext) if one was computed, otherwise falls back to the
-        ///     UTF-8 bytes of the static <see cref="ParameterConfiguration.EncryptKey" /> string -
-        ///     matching how the vendored EncryptProcessor/DecryptProcessor convert it today.
+        ///     key (from KeyDerivationContext) if one was computed, otherwise the static
+        ///     <see cref="ParameterConfiguration.EncryptKey" />, decoded as described in
+        ///     <see cref="StaticEncryptKey" />.
         /// </summary>
         public byte[] GetEncryptKeyBytes()
         {
             return _derivedEncryptKey
-                ?? Encoding.UTF8.GetBytes(_configuration.Parameters.EncryptKey);
+                ?? StaticEncryptKey.Decode(_configuration.Parameters.EncryptKey);
         }
 
         public void SetDateShiftKeyPrefix(string prefix)
