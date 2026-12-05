@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796508818384,
+  "lastUpdate": 1796509121444,
   "repoUrl": "https://github.com/miracum/fhir-pseudonymizer",
   "entries": {
     "Benchmark": [
@@ -9228,6 +9228,144 @@ window.BENCHMARK_DATA = {
             "value": 233266422,
             "unit": "ns",
             "range": "± 20941010.218023796"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b8613b5fabfe7329256370e7ed873693ce861118",
+          "message": "chore(deps): update dependency swashbuckle.aspnetcore to v11 (#497)\n\nThis PR contains the following updates:\n\n| Package | Change |\n[Age](https://docs.renovatebot.com/merge-confidence/) |\n[Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n|\n[Swashbuckle.AspNetCore](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore)\n| `10.3.1` → `11.0.1` |\n![age](https://developer.mend.io/api/mc/badges/age/nuget/Swashbuckle.AspNetCore/11.0.1?slim=true)\n|\n![confidence](https://developer.mend.io/api/mc/badges/confidence/nuget/Swashbuckle.AspNetCore/10.3.1/11.0.1?slim=true)\n|\n\n---\n\n### Release Notes\n\n<details>\n<summary>domaindrivendev/Swashbuckle.AspNetCore\n(Swashbuckle.AspNetCore)</summary>\n\n###\n[`v11.0.1`](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/releases/tag/v11.0.1)\n\n#### What's Changed\n\n- Update v11 migration guide by\n[@&#8203;martincostello](https://redirect.github.com/martincostello) in\n[#&#8203;4266](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4266)\n- \\[SwaggerUI] Add `SubmitMethod.Query` by\n[@&#8203;martincostello](https://redirect.github.com/martincostello) in\n[#&#8203;4268](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4268)\n\n**Full Changelog**:\n<https://github.com/domaindrivendev/Swashbuckle.AspNetCore/compare/v11.0.0...v11.0.1>\n\n###\n[`v11.0.0`](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/releases/tag/v11.0.0)\n\n### Swashbuckle.AspNetCore v11.0.0\n\n> \\[!IMPORTANT]\\\n> This release contains major breaking changes.\n>\n> Read our [v11 migration\nguide](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/blob/HEAD/docs/migrating-to-v11.md)\nfor further information.\n\nWith this release, Swashbuckle.AspNetCore adds support for generating\nOpenAPI 3.2 documents and for ASP.NET Core 11.\n\nSwashbuckle.AspNetCore v11 depends on [OpenAPI.NET\nv3.11](https://redirect.github.com/microsoft/OpenAPI.NET/releases/tag/v3.11.0)\nwhich introduces some breaking changes to the public API surface. More\ninformation can be found in their [OpenAPI.NET v3 Upgrade\nGuide](https://redirect.github.com/microsoft/OpenAPI.NET/blob/main/docs/upgrade-guide-3.md).\n\nTo reduce the number of breaking behavioural changes in\nSwashbuckle.AspNetCore v11, generation of OpenAPI 3.1 and 3.2 documents\nis **opt-in**.\nTo generate OpenAPI 3.1 or 3.2 documents, change the OpenAPI version as\nshown in the code snippet below:\n\n```csharp\napp.UseSwagger(options =>\n{\n    options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_1;\n    // ...or\n    options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_2;\n});\n```\n\n> \\[!TIP]\n> It is strongly recommended that you upgrade to [Swashbuckle.AspNetCore\nv10.3.1](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/releases/tag/v10.3.1)\n**before** upgrading to v11.\n\n#### What's Changed\n\n- Validate packages in parallel by\n[@&#8203;martincostello](https://redirect.github.com/martincostello) in\n[#&#8203;4223](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4223)\n- Do not generated response codes for empty XML by\n[@&#8203;Marynat](https://redirect.github.com/Marynat) in\n[#&#8203;4238](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4238)\n- Fix\n[#&#8203;2596](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/issues/2596):\nresolve query properties inherited from a parent interface by\n[@&#8203;RaphaelFakhri](https://redirect.github.com/RaphaelFakhri) in\n[#&#8203;4236](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4236)\n- Skip open generic types when finding subtypes by\n[@&#8203;mohsinaliwork686-rgb](https://redirect.github.com/mohsinaliwork686-rgb)\nin\n[#&#8203;4245](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245)\n- Fix crash on non-public Newtonsoft members with UseAllOfForInheritance\nby\n[@&#8203;mohsinaliwork686-rgb](https://redirect.github.com/mohsinaliwork686-rgb)\nin\n[#&#8203;4244](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4244)\n- Mark IReadOnlySet<T> schemas as uniqueItems by\n[@&#8203;mohsinaliwork686-rgb](https://redirect.github.com/mohsinaliwork686-rgb)\nin\n[#&#8203;4246](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4246)\n- Support ASP.NET Core 11 by\n[@&#8203;martincostello](https://redirect.github.com/martincostello) in\n[#&#8203;3786](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/3786)\n- Update README by\n[@&#8203;martincostello](https://redirect.github.com/martincostello) in\n[#&#8203;4250](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4250)\n- Address review feedback by\n[@&#8203;martincostello](https://redirect.github.com/martincostello) in\n[#&#8203;4251](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4251)\n\n#### New Contributors\n\n- [@&#8203;Marynat](https://redirect.github.com/Marynat) made their\nfirst contribution in\n[#&#8203;4238](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4238)\n-\n[@&#8203;mohsinaliwork686-rgb](https://redirect.github.com/mohsinaliwork686-rgb)\nmade their first contribution in\n[#&#8203;4245](https://redirect.github.com/domaindrivendev/Swashbuckle.AspNetCore/pull/4245)\n\n**Full Changelog**:\n<https://github.com/domaindrivendev/Swashbuckle.AspNetCore/compare/v10.3.1...v11.0.0>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - On day 1 of the month, every 3 months (`* * 1 */3 *`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update\nagain.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/miracum/fhir-pseudonymizer).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6W119-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-05T22:07:23Z",
+          "tree_id": "cfbabd7adcb2e0014c89b14a365272971f7037c0",
+          "url": "https://github.com/miracum/fhir-pseudonymizer/commit/b8613b5fabfe7329256370e7ed873693ce861118"
+        },
+        "date": 1796509120447,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizationBenchmarks.AnonymizeLargeBundleWithComplexConfig",
+            "value": 115617807.93846153,
+            "unit": "ns",
+            "range": "± 485810.4392790697"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseAnonymizationYamlFromString",
+            "value": 1832718.3720052084,
+            "unit": "ns",
+            "range": "± 32425.361588228956"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Encrypt",
+            "value": 2712.5140899658204,
+            "unit": "ns",
+            "range": "± 16.717983708764933"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.HmacSha256",
+            "value": 1394.9452700297038,
+            "unit": "ns",
+            "range": "± 8.096710907658908"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseHipaaAnonymizationYamlFromString",
+            "value": 21941572.935416665,
+            "unit": "ns",
+            "range": "± 401314.2759306708"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Decrypt",
+            "value": 1859.5365631103516,
+            "unit": "ns",
+            "range": "± 11.569139473147814"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.Blake3",
+            "value": 306.69157965977985,
+            "unit": "ns",
+            "range": "± 3.5288750496824366"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 828911403,
+            "unit": "ns",
+            "range": "± 21364945.67413704"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 2011070910.6666667,
+            "unit": "ns",
+            "range": "± 9945602.629640013"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 803410814,
+            "unit": "ns",
+            "range": "± 24478428.578655597"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 2111589680.3333333,
+            "unit": "ns",
+            "range": "± 12997375.037389755"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 876612604.6666666,
+            "unit": "ns",
+            "range": "± 17454923.70215583"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 1517890079.3333333,
+            "unit": "ns",
+            "range": "± 18360047.483411428"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 118721218.33333333,
+            "unit": "ns",
+            "range": "± 16715996.459179284"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 398084787,
+            "unit": "ns",
+            "range": "± 2377315.531495346"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 129346080.33333333,
+            "unit": "ns",
+            "range": "± 37851862.030296266"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 467734358.6666667,
+            "unit": "ns",
+            "range": "± 3744438.202861991"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 119007380.33333333,
+            "unit": "ns",
+            "range": "± 14408355.799377816"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 259694940.66666666,
+            "unit": "ns",
+            "range": "± 2943772.600594742"
           }
         ]
       }
