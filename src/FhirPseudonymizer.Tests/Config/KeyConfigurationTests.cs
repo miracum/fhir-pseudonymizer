@@ -12,7 +12,11 @@ public class KeyConfigurationTests
     // These keys are public, so they must never be used for anything but tests.
     private const string HexEncryptKey =
         "3f8a1c9e5b7d2f4061a8c3e9b5d7f2041c6e8a3b5d9f7e2c4a6b8d0f1e3c5a79";
-    private const string Base64EncryptKey = "wD8m1sVq3kZx7Jt0YbN4rPc6LfHu2Ea9GiKo5TnXyM8=";
+
+    // The same key, base64-encoded - the form `openssl rand -base64 32` outputs.
+    private static readonly string Base64EncryptKey = Convert.ToBase64String(
+        Convert.FromHexString(HexEncryptKey)
+    );
 
     private const string ConfigWithoutKeys = """
         fhirVersion: R4
@@ -118,10 +122,8 @@ public class KeyConfigurationTests
             ConfigWithKey("encryptKey", Base64EncryptKey)
         );
 
-        configManager
-            .GetEncryptKeyBytes()
-            .Should()
-            .Equal(Convert.FromBase64String(Base64EncryptKey));
+        Base64EncryptKey.Should().HaveLength(44);
+        configManager.GetEncryptKeyBytes().Should().Equal(Convert.FromHexString(HexEncryptKey));
     }
 
     [Fact]
