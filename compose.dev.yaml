@@ -21,7 +21,7 @@ services:
       - "127.0.0.1:16686:16686"
 
   vfps-db:
-    image: docker.io/library/postgres:18.6@sha256:bd5dfa494a5a259704365813dbfa5fa6b3e69be7348d43b547f540c730478583
+    image: docker.io/library/postgres:18.6@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
     restart: unless-stopped
     deploy:
       resources:
@@ -41,7 +41,7 @@ services:
       POSTGRES_DB: vfps
 
   vfps:
-    image: ghcr.io/miracum/vfps:v1.27.0@sha256:0c6108dc8038bbb2aaffa6977cc1fffdaf6e0b46efe6b76c82376e0bbd072a49
+    image: ghcr.io/miracum/vfps:v1.33.2@sha256:4f9401a6f4e923d87e4615c0244c48cc912e7faaace6d446415077bd33d8b951
     restart: unless-stopped
     deploy:
       resources:
@@ -77,7 +77,7 @@ services:
       - "127.0.0.1:8081:8081"
 
   gpas-entici-mock:
-    image: docker.io/mockserver/mockserver:9.1.0@sha256:0ed883c9b2d0ccc90eadecea4d4167eb0b0d67d0a5830a378eb58c45074cd2a6
+    image: docker.io/mockserver/mockserver:9.4.0@sha256:b54cb4aa72605b43ff9b728e5750d7beceb8f2d203d77ad9cb47743c5446ded6
     ipc: none
     security_opt:
       - "no-new-privileges:true"
@@ -130,7 +130,7 @@ services:
       - 127.0.0.1:9094:9094
 
   akhq:
-    image: docker.io/tchiotludo/akhq:0.28.0@sha256:c2824dc2ae442b7ec215581f7e60a9f4106ea9004057fa3a1f88a29464cd4e63
+    image: docker.io/tchiotludo/akhq:0.29.0@sha256:eaf5dda69e731dfda4690ccc2e601f62b68fd71d77284793bef54d8e6dc85f78
     environment:
       AKHQ_CONFIGURATION: |
         akhq:
@@ -157,7 +157,7 @@ services:
       - kafka
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2@sha256:3879c623248408de29a5303178b5816c77e8dfef3890c361f8c0bbeaa979ba3b
+    image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
     restart: unless-stopped
     profiles:
       - keycloak
