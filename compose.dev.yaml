@@ -41,7 +41,7 @@ services:
       POSTGRES_DB: vfps
 
   vfps:
-    image: ghcr.io/miracum/vfps:v1.33.2@sha256:4f9401a6f4e923d87e4615c0244c48cc912e7faaace6d446415077bd33d8b951
+    image: ghcr.io/miracum/vfps:v1.33.3@sha256:472673aedaf6613c7c8016b5726cfc394acfa02efc65dccea30315b58fe33136
     restart: unless-stopped
     deploy:
       resources:
