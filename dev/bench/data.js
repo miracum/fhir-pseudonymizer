@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796510037594,
+  "lastUpdate": 1796552000257,
   "repoUrl": "https://github.com/miracum/fhir-pseudonymizer",
   "entries": {
     "Benchmark": [
@@ -9504,6 +9504,144 @@ window.BENCHMARK_DATA = {
             "value": 226246686,
             "unit": "ns",
             "range": "± 24750312.200853974"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "39fa5d7768c16633342443eb9e21015127d75b79",
+          "message": "chore(deps): update github-actions (#494)\n\nThis PR contains the following updates:\n\n| Package | Type | Update | Change | Pending |\n|---|---|---|---|---|\n|\n[amannn/action-semantic-pull-request](https://redirect.github.com/amannn/action-semantic-pull-request)\n| action | patch | `v6.1.2` → `v6.1.3` | `v6.1.4` |\n| [astral-sh/setup-uv](https://redirect.github.com/astral-sh/setup-uv) |\naction | minor | `v10.3.3` → `v10.4.0` | `v10.4.2` (+1) |\n|\n[github/codeql-action](https://redirect.github.com/github/codeql-action)\n| action | patch | `v4.39.3` → `v4.39.4` | `v4.39.5` |\n| [miracum/.github](https://redirect.github.com/miracum/.github) |\nworkflow | minor | `v1.32.1` → `v1.33.0` | |\n|\n[ossf/scorecard-action](https://redirect.github.com/ossf/scorecard-action)\n| action | minor | `v2.5.0` → `v2.6.0` | |\n\n---\n\n### Release Notes\n\n<details>\n<summary>amannn/action-semantic-pull-request</summary>\n\n###\n[`v6.1.3`](https://redirect.github.com/amannn/action-semantic-pull-request/releases/tag/v6.1.3)\n\n[Compare\nSource](https://redirect.github.com/amannn/action-semantic-pull-request/compare/v6.1.2...v6.1.3)\n\n##### Bug Fixes\n\n- Anchor type and scope patterns as a whole\n([#&#8203;326](https://redirect.github.com/amannn/action-semantic-pull-request/issues/326))\n([eec5be9](https://redirect.github.com/amannn/action-semantic-pull-request/commit/eec5be9fc0bc4d91c55d6c83e72f64204855c5fc))\n\n</details>\n\n<details>\n<summary>astral-sh/setup-uv</summary>\n\n###\n[`v10.4.0`](https://redirect.github.com/astral-sh/setup-uv/releases/tag/v10.4.0):\n🌈 New input `require-checksums` and bug fixing\n\n[Compare\nSource](https://redirect.github.com/astral-sh/setup-uv/compare/v10.3.3...v10.4.0)\n\n#### Changes\n\nThis release adds the new input `require-checksums`. Its `false` by\ndefault and when you enable it, it will fail the action when no checksum\nis known for a release. This can happen when you use `version: latest`\nand the version of `astral-sh/setup-uv` that you are running does not\nbundle the known checksum for the uv version just released. In that case\nyou can always supply the checksum yourself using the `checksum` input.\n\nIt is also a second layer of defense when using `version: latest-known`\n\n***\n\nSpecial thanks to\n[@&#8203;yamamoto7](https://redirect.github.com/yamamoto7) that fixed\nusing PEP440 specifiers in the `version` and\n[@&#8203;zsol](https://redirect.github.com/zsol) for fixing\n`cache-python: true` on Windows runners.\n\n#### 🐛 Bug fixes\n\n- fix: resolve partial PEP 440 specifiers with PEP 440 semantics\n[@&#8203;yamamoto7](https://redirect.github.com/yamamoto7)\n([#&#8203;1128](https://redirect.github.com/astral-sh/setup-uv/issues/1128))\n- Repair cached Python directory junctions on Windows\n[@&#8203;zsol](https://redirect.github.com/zsol)\n([#&#8203;1122](https://redirect.github.com/astral-sh/setup-uv/issues/1122))\n\n#### 🚀 Enhancements\n\n- Add the `require-checksums` input\n[@&#8203;woodruffw](https://redirect.github.com/woodruffw)\n([#&#8203;1139](https://redirect.github.com/astral-sh/setup-uv/issues/1139))\n\n#### 🧰 Maintenance\n\n- chore: update known checksums for 0.13.9\n@&#8203;[github-actions\\[bot\\]](https://redirect.github.com/apps/github-actions)\n([#&#8203;1147](https://redirect.github.com/astral-sh/setup-uv/issues/1147))\n- Update CI Node.js to 24.22.1 for the eMudhra fix\n[@&#8203;woodruffw](https://redirect.github.com/woodruffw)\n([#&#8203;1146](https://redirect.github.com/astral-sh/setup-uv/issues/1146))\n- Pin astral-sh/github-actions to 2026.11.16.0\n[@&#8203;woodruffw](https://redirect.github.com/woodruffw)\n([#&#8203;1145](https://redirect.github.com/astral-sh/setup-uv/issues/1145))\n- chore: update known checksums for 0.13.8\n@&#8203;[github-actions\\[bot\\]](https://redirect.github.com/apps/github-actions)\n([#&#8203;1131](https://redirect.github.com/astral-sh/setup-uv/issues/1131))\n- Fix workflow tests after ubuntu-latest switch to 26.04\n[@&#8203;eifinger](https://redirect.github.com/eifinger)\n([#&#8203;1129](https://redirect.github.com/astral-sh/setup-uv/issues/1129))\n- Run demudhra first on macOS\n[@&#8203;woodruffw](https://redirect.github.com/woodruffw)\n([#&#8203;1125](https://redirect.github.com/astral-sh/setup-uv/issues/1125))\n- chore: update known checksums for 0.13.7\n@&#8203;[github-actions\\[bot\\]](https://redirect.github.com/apps/github-actions)\n([#&#8203;1124](https://redirect.github.com/astral-sh/setup-uv/issues/1124))\n\n#### 📚 Documentation\n\n- docs: update version references to v10.3.3\n@&#8203;[github-actions\\[bot\\]](https://redirect.github.com/apps/github-actions)\n([#&#8203;1120](https://redirect.github.com/astral-sh/setup-uv/issues/1120))\n\n#### ⬆️ Dependency updates\n\n- chore(deps): bump zizmorcore/zizmor-action from 0.6.4 to 0.7.1\n@&#8203;[dependabot\\[bot\\]](https://redirect.github.com/apps/dependabot)\n([#&#8203;1144](https://redirect.github.com/astral-sh/setup-uv/issues/1144))\n- chore(deps): roll up Dependabot dependency updates\n[@&#8203;eifinger](https://redirect.github.com/eifinger)\n([#&#8203;1130](https://redirect.github.com/astral-sh/setup-uv/issues/1130))\n- chore(deps): bump release-drafter/release-drafter from 7.7.0 to 7.9.0\n@&#8203;[dependabot\\[bot\\]](https://redirect.github.com/apps/dependabot)\n([#&#8203;1121](https://redirect.github.com/astral-sh/setup-uv/issues/1121))\n\n</details>\n\n<details>\n<summary>github/codeql-action</summary>\n\n###\n[`v4.39.4`](https://redirect.github.com/github/codeql-action/releases/tag/v4.39.4)\n\n[Compare\nSource](https://redirect.github.com/github/codeql-action/compare/v4.39.3...v4.39.4)\n\n- Update default CodeQL bundle version to\n[2.27.5](https://redirect.github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5).\n[#&#8203;4333](https://redirect.github.com/github/codeql-action/pull/4333)\n\n</details>\n\n<details>\n<summary>miracum/.github</summary>\n\n###\n[`v1.33.0`](https://redirect.github.com/miracum/.github/releases/tag/v1.33.0)\n\n[Compare\nSource](https://redirect.github.com/miracum/.github/compare/v1.32.1...v1.33.0)\n\n##### Features\n\n- multi-arch builds\n([#&#8203;228](https://redirect.github.com/miracum/.github/issues/228))\n([b1cdbae](https://redirect.github.com/miracum/.github/commit/b1cdbae2ba7b6c3603b4f4f700a31053a84fb058))\n\n</details>\n\n<details>\n<summary>ossf/scorecard-action</summary>\n\n###\n[`v2.6.0`](https://redirect.github.com/ossf/scorecard-action/releases/tag/v2.6.0)\n\n[Compare\nSource](https://redirect.github.com/ossf/scorecard-action/compare/v2.5.0...v2.6.0)\n\nThis release moves the action to Scorecard v5.7.0, built with Go 1.27.4.\nFor changes to checks and results, and the security fixes in this\nScorecard release, see the [Scorecard v5.7.0 release\nnotes](https://redirect.github.com/ossf/scorecard/releases/tag/v5.7.0).\n\n#### Getting started\n\nThis is the first release with ready-to-use workflows in this\nrepository. To add Scorecard to a repository, copy one\ninto `.github/workflows/scorecard.yml`:\n\n-\n[`examples/scorecard.yml`](https://redirect.github.com/ossf/scorecard-action/blob/main/examples/scorecard.yml)\nfor public repositories. It publishes results to the Scorecard API,\nwhich enables the badge and the REST API, and fails the step if the API\nrejects them.\n-\n[`examples/scorecard-private.yml`](https://redirect.github.com/ossf/scorecard-action/blob/main/examples/scorecard-private.yml)\nfor private repositories. It doesn't publish.\n\nBoth pin every action to a full commit SHA, set `cache-mode: none`, and\nupload results even when an earlier step fails.\nCI lints them with zizmor, actionlint and yamllint. If your linter\nreports `cache-mode` as unknown, see [Workflow\nLinters](https://redirect.github.com/ossf/scorecard-action#workflow-linters).\n\nCopy the examples from `main`, which pins this release. A tagged commit\ncan't pin its own SHA, so the copies at the `v2.6.0` tag still name\nv2.5.0.\n\nTo add the workflow to many repositories at once, the installer opens a\npull request in each one.\nSee\n[`docs/installer.md`](https://redirect.github.com/ossf/scorecard-action/blob/main/docs/installer.md).\n\n#### What's Changed\n\n- New `fail_on_publish_error` input (default `false`): when set, the\nstep fails if the Scorecard API rejects the results. Network errors and\nHTTP 408, 429 and 5xx stay warnings. New outputs `results_published` and\n`publication_status` report whether publishing worked, and the job\nsummary says so. A rejected (4xx) publish is now sent once instead of\nthree times, and the publish error and warning show as annotations. by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1721](https://redirect.github.com/ossf/scorecard-action/pull/1721)\n- Example workflows for public and private repositories in `examples/`,\nwith every action pinned to a full SHA. by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1722](https://redirect.github.com/ossf/scorecard-action/pull/1722)\n- The examples set `cache-mode: none` and upload results even when an\nearlier step fails. The README's new Workflow Linters section lists\nwhich linter versions recognize `cache-mode`. by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1727](https://redirect.github.com/ossf/scorecard-action/pull/1727)\n- The installer (`cmd/installer`) adds the generated example workflow\nwith the repository's default branch, and no longer needs a\nstarter-workflows checkout. Usage is in `docs/installer.md`. by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1728](https://redirect.github.com/ossf/scorecard-action/pull/1728)\n\n##### Other\n\n- Point getting started at the v2.6.0 example workflows by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1750](https://redirect.github.com/ossf/scorecard-action/pull/1750)\n- Lint the example workflows in CI by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1724](https://redirect.github.com/ossf/scorecard-action/pull/1724)\n- Move CI to golangci-lint v2 by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1725](https://redirect.github.com/ossf/scorecard-action/pull/1725)\n- Read `publish_results` into the options struct by\n[@&#8203;arpitjain099](https://redirect.github.com/arpitjain099) in\n[#&#8203;1731](https://redirect.github.com/ossf/scorecard-action/pull/1731)\n- Bump Scorecard to main ahead of v5.7.0 by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1744](https://redirect.github.com/ossf/scorecard-action/pull/1744)\n- Bump Scorecard to v5.7.0 by\n[@&#8203;justaugustus](https://redirect.github.com/justaugustus) in\n[#&#8203;1746](https://redirect.github.com/ossf/scorecard-action/pull/1746)\n\n**Full Changelog**:\n<https://github.com/ossf/scorecard-action/compare/v2.5.0...v2.6.0>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - On day 1 of the month, every 3 months (`* * 1 */3 *`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get\n[config\nhelp](https://redirect.github.com/renovatebot/renovate/discussions) if\nthat's undesired.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/miracum/fhir-pseudonymizer).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6W119-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\nCo-authored-by: chgl <chgl@users.noreply.github.com>",
+          "timestamp": "2026-12-06T11:08:43+01:00",
+          "tree_id": "3a50ec1bb92c2a2da7d8b268c2ade36523562000",
+          "url": "https://github.com/miracum/fhir-pseudonymizer/commit/39fa5d7768c16633342443eb9e21015127d75b79"
+        },
+        "date": 1796551999693,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizationBenchmarks.AnonymizeLargeBundleWithComplexConfig",
+            "value": 122384499.18666667,
+            "unit": "ns",
+            "range": "± 2108537.4334852477"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseAnonymizationYamlFromString",
+            "value": 1905042.2903645833,
+            "unit": "ns",
+            "range": "± 14961.830076787048"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Encrypt",
+            "value": 2720.3731842041016,
+            "unit": "ns",
+            "range": "± 6.852703347745537"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.HmacSha256",
+            "value": 1365.2264289855957,
+            "unit": "ns",
+            "range": "± 2.850010332210217"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseHipaaAnonymizationYamlFromString",
+            "value": 22368528.622916665,
+            "unit": "ns",
+            "range": "± 176567.06652710095"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Decrypt",
+            "value": 1867.3531922658285,
+            "unit": "ns",
+            "range": "± 9.679967850133318"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.Blake3",
+            "value": 333.0790142059326,
+            "unit": "ns",
+            "range": "± 3.297796785137554"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 872315170,
+            "unit": "ns",
+            "range": "± 10885428.915579027"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 1980371150.6666667,
+            "unit": "ns",
+            "range": "± 28943348.666332792"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 823343150.3333334,
+            "unit": "ns",
+            "range": "± 18823485.602149256"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 2128288160.6666667,
+            "unit": "ns",
+            "range": "± 8448170.990181504"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 845426330.3333334,
+            "unit": "ns",
+            "range": "± 23963923.133175783"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 1497822058.3333333,
+            "unit": "ns",
+            "range": "± 20426982.70444929"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 117424865.33333333,
+            "unit": "ns",
+            "range": "± 17500602.629780848"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 410317294,
+            "unit": "ns",
+            "range": "± 4693784.684915042"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 108519857,
+            "unit": "ns",
+            "range": "± 5715335.725011524"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 451685001,
+            "unit": "ns",
+            "range": "± 11849773.518008983"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 119376892.33333333,
+            "unit": "ns",
+            "range": "± 14869756.145785356"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 261131107,
+            "unit": "ns",
+            "range": "± 5501438.593720282"
           }
         ]
       }
