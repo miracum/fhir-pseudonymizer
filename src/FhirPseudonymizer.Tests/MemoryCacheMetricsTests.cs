@@ -1,5 +1,6 @@
 using System.Diagnostics.Metrics;
 using FhirPseudonymizer.Controllers;
+using FhirPseudonymizer.Pseudonymization;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,7 +14,9 @@ public class MemoryCacheMetricsTests(CustomWebApplicationFactory<Startup> factor
     [Fact]
     public void PseudonymCache_ReportsRequestsTaggedWithItsName()
     {
-        var cache = factory.Services.GetRequiredService<IMemoryCache>();
+        var cache = factory.Services.GetRequiredKeyedService<IMemoryCache>(
+            PseudonymCache.ServiceKey
+        );
 
         cache.Set("present", "value", new MemoryCacheEntryOptions { Size = 1 });
         cache.TryGetValue("present", out _);

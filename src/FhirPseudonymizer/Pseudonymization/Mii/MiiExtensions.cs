@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using Duende.AccessTokenManagement;
 using FhirPseudonymizer.Config;
-using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace FhirPseudonymizer.Pseudonymization.Mii;
 
@@ -95,8 +95,7 @@ public static class MiiExtensions
         services.AddTransient<IPseudonymServiceClient>(
             serviceProvider => new CachedPseudonymServiceClient(
                 serviceProvider.GetRequiredService<MiiFhirClient>(),
-                serviceProvider.GetRequiredService<IMemoryCache>(),
-                serviceProvider.GetRequiredService<CacheConfig>()
+                serviceProvider.GetRequiredKeyedService<HybridCache>(PseudonymCache.ServiceKey)
             )
         );
 

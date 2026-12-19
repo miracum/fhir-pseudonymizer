@@ -398,6 +398,20 @@ public class VfpsExtensionsTests
         handler.KeepAlivePingPolicy.Should().Be(HttpKeepAlivePingPolicy.Always);
     }
 
+    [Theory]
+    [InlineData("http://vfps:8081")]
+    [InlineData("dns:///vfps-headless.vfps.svc.cluster.local:8081")]
+    public void AddVfpsClient_WithAnyAddress_ShouldOpenMoreHttp2ConnectionsWhenOneIsSaturated(
+        string address
+    )
+    {
+        // A single HTTP/2 connection carries at most as many concurrent calls as the server
+        // allows streams (typically 100); further calls would queue behind them instead.
+        PrimaryHandler(BuildProvider(new Uri(address)))
+            .EnableMultipleHttp2Connections.Should()
+            .BeTrue();
+    }
+
     [Fact]
     public void AddVfpsClient_ShouldThrowOperationCanceledOnCancellation()
     {

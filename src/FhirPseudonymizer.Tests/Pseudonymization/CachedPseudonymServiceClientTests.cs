@@ -1,5 +1,7 @@
+using System.Diagnostics;
 using FhirPseudonymizer.Config;
 using FhirPseudonymizer.Pseudonymization;
+using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace FhirPseudonymizer.Tests.Pseudonymization;
@@ -15,7 +17,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("pseudonym");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         var firstResult = await sut.GetOrCreatePseudonymFor(
             "value",
@@ -45,7 +47,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("value");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         var firstResult = await sut.GetOriginalValueFor(
             "pseudonym",
@@ -79,7 +81,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("orig-same");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         var pseudonymResult = await sut.GetOrCreatePseudonymFor(
             "same",
@@ -121,7 +123,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("psn");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         await sut.GetOrCreatePseudonymFor(
             "same",
@@ -164,7 +166,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("psn");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         await sut.GetOrCreatePseudonymFor(
             "same",
@@ -221,7 +223,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("psn");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         await sut.GetOrCreatePseudonymFor(
             "same",
@@ -278,7 +280,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("psn");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         await sut.GetOrCreatePseudonymFor(
             "same",
@@ -304,31 +306,27 @@ public class CachedPseudonymServiceClientTests
             .MustHaveHappenedTwiceExactly();
     }
 
-    // IMemoryCache.GetOrCreateAsync only commits an entry once the factory has set a value, so a
-    // cancelled lookup must not poison the cache for the requests that follow it.
+    // A failed lookup isn't cached, so a cancelled one must not poison the cache for the requests
+    // that follow it.
     [Fact]
     public async Task GetOrCreatePseudonymFor_WhenTheInnerClientIsCancelled_DoesNotCacheAnything()
     {
-        using var cts = new CancellationTokenSource();
-        await cts.CancelAsync();
-
         var innerClient = A.Fake<IPseudonymServiceClient>();
-        A.CallTo(() => innerClient.GetOrCreatePseudonymFor("value", "domain", null, cts.Token))
-            .Throws(() => new OperationCanceledException(cts.Token));
         A.CallTo(() =>
-                innerClient.GetOrCreatePseudonymFor(
-                    "value",
-                    "domain",
-                    null,
-                    TestContext.Current.CancellationToken
-                )
+                innerClient.GetOrCreatePseudonymFor("value", "domain", null, A<CancellationToken>._)
             )
-            .Returns("pseudonym");
+            .Throws(() => new OperationCanceledException())
+            .Once()
+            .Then.Returns("pseudonym");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         var cancelled = async () =>
-            await sut.GetOrCreatePseudonymFor("value", "domain", cancellationToken: cts.Token);
+            await sut.GetOrCreatePseudonymFor(
+                "value",
+                "domain",
+                cancellationToken: TestContext.Current.CancellationToken
+            );
         await cancelled.Should().ThrowAsync<OperationCanceledException>();
 
         // the same key resolves normally afterwards rather than replaying the failure
@@ -338,6 +336,255 @@ public class CachedPseudonymServiceClientTests
             cancellationToken: TestContext.Current.CancellationToken
         );
         result.Should().Be("pseudonym");
+    }
+
+    [Fact]
+    public async Task GetOrCreatePseudonymFor_WithConcurrentRequestsForAnUncachedValue_ShouldOnlyCallInnerClientOnce()
+    {
+        var response = new TaskCompletionSource<string>(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+        var innerClient = A.Fake<IPseudonymServiceClient>();
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor("value", "domain", null, A<CancellationToken>._)
+            )
+            .Returns(response.Task);
+
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
+
+        var requests = Enumerable
+            .Range(0, 20)
+            .Select(_ =>
+                sut.GetOrCreatePseudonymFor(
+                    "value",
+                    "domain",
+                    cancellationToken: TestContext.Current.CancellationToken
+                )
+            )
+            .ToArray();
+        response.SetResult("pseudonym");
+
+        (await Task.WhenAll(requests)).Should().AllBe("pseudonym");
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor("value", "domain", null, A<CancellationToken>._)
+            )
+            .MustHaveHappenedOnceExactly();
+    }
+
+    // The lookup isn't abandoned just because the request that started it gave up: another one is
+    // still waiting for it.
+    [Fact]
+    public async Task GetOrCreatePseudonymFor_WhenOnlyOneOfTheWaitingRequestsIsCancelled_StillResolvesTheOthers()
+    {
+        var response = new TaskCompletionSource<string>(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+        var innerClient = A.Fake<IPseudonymServiceClient>();
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor("value", "domain", null, A<CancellationToken>._)
+            )
+            .Returns(response.Task);
+
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
+        using var cts = new CancellationTokenSource();
+
+        var first = sut.GetOrCreatePseudonymFor("value", "domain", cancellationToken: cts.Token);
+        var second = sut.GetOrCreatePseudonymFor(
+            "value",
+            "domain",
+            cancellationToken: TestContext.Current.CancellationToken
+        );
+        await cts.CancelAsync();
+        response.SetResult("pseudonym");
+
+        await first.Awaiting(t => t).Should().ThrowAsync<OperationCanceledException>();
+        (await second).Should().Be("pseudonym");
+    }
+
+    // HybridCache runs the factory without the caller's ExecutionContext when given a token that
+    // can be cancelled, which would detach the call to the service from the request's trace.
+    [Fact]
+    public async Task GetOrCreatePseudonymFor_WithACancellableToken_ShouldCallTheInnerClientWithinTheCallersActivity()
+    {
+        using var source = new ActivitySource(nameof(CachedPseudonymServiceClientTests));
+        using var listener = new ActivityListener
+        {
+            ShouldListenTo = s => s == source,
+            Sample = (ref ActivityCreationOptions<ActivityContext> _) =>
+                ActivitySamplingResult.AllData,
+        };
+        ActivitySource.AddActivityListener(listener);
+        using var parent = source.StartActivity("request");
+        parent.Should().NotBeNull();
+
+        Activity activityDuringCall = null;
+        var innerClient = A.Fake<IPseudonymServiceClient>();
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor("value", "domain", null, A<CancellationToken>._)
+            )
+            .ReturnsLazily(() =>
+            {
+                activityDuringCall = Activity.Current;
+                return "pseudonym";
+            });
+
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
+        using var cts = new CancellationTokenSource();
+
+        await sut.GetOrCreatePseudonymFor("value", "domain", cancellationToken: cts.Token);
+
+        activityDuringCall.Should().BeSameAs(parent);
+    }
+
+    [Theory]
+    // the domain and value of these would make the same key if they were simply concatenated
+    [InlineData("a", "b:c", "a:b", "c")]
+    [InlineData("1:a", "b", "1", "a:b")]
+    public async Task GetOrCreatePseudonymFor_WithDifferentDomainAndValueSplits_ShouldNotShareCacheEntry(
+        string firstDomain,
+        string firstValue,
+        string secondDomain,
+        string secondValue
+    )
+    {
+        var innerClient = A.Fake<IPseudonymServiceClient>();
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor(
+                    A<string>._,
+                    A<string>._,
+                    null,
+                    A<CancellationToken>._
+                )
+            )
+            .ReturnsLazily(
+                (
+                    string value,
+                    string domain,
+                    IReadOnlyDictionary<string, object> _,
+                    CancellationToken _
+                ) => $"{domain}/{value}"
+            );
+
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
+
+        (
+            await sut.GetOrCreatePseudonymFor(
+                firstValue,
+                firstDomain,
+                cancellationToken: TestContext.Current.CancellationToken
+            )
+        )
+            .Should()
+            .Be($"{firstDomain}/{firstValue}");
+        (
+            await sut.GetOrCreatePseudonymFor(
+                secondValue,
+                secondDomain,
+                cancellationToken: TestContext.Current.CancellationToken
+            )
+        )
+            .Should()
+            .Be($"{secondDomain}/{secondValue}");
+    }
+
+    [Fact]
+    public async Task GetOrCreatePseudonymFor_WithAVeryLongValue_ShouldStillBeCached()
+    {
+        var value = new string('x', 10_000);
+        var innerClient = A.Fake<IPseudonymServiceClient>();
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor(value, "domain", null, A<CancellationToken>._)
+            )
+            .Returns("pseudonym");
+
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
+
+        await sut.GetOrCreatePseudonymFor(
+            value,
+            "domain",
+            cancellationToken: TestContext.Current.CancellationToken
+        );
+        await sut.GetOrCreatePseudonymFor(
+            value,
+            "domain",
+            cancellationToken: TestContext.Current.CancellationToken
+        );
+
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor(value, "domain", null, A<CancellationToken>._)
+            )
+            .MustHaveHappenedOnceExactly();
+    }
+
+    // SizeLimit counts entries: HybridCache's own sizing - by the length of the cached value -
+    // would make a limit of 2 too small for even one long pseudonym.
+    [Fact]
+    public async Task GetOrCreatePseudonymFor_ShouldCountEachEntryAsOneTowardsTheSizeLimit()
+    {
+        using var memoryCache = new MemoryCache(
+            new MemoryCacheOptions { SizeLimit = 2, TrackStatistics = true }
+        );
+        var innerClient = A.Fake<IPseudonymServiceClient>();
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor(
+                    A<string>._,
+                    A<string>._,
+                    null,
+                    A<CancellationToken>._
+                )
+            )
+            .Returns(new string('p', 1_000));
+
+        var sut = new CachedPseudonymServiceClient(
+            innerClient,
+            PseudonymCache.Create(memoryCache, CreateCacheConfig())
+        );
+
+        foreach (var value in new[] { "a", "b", "a", "b" })
+        {
+            await sut.GetOrCreatePseudonymFor(
+                value,
+                "domain",
+                cancellationToken: TestContext.Current.CancellationToken
+            );
+        }
+
+        memoryCache.Count.Should().Be(2);
+        memoryCache.GetCurrentStatistics().CurrentEstimatedSize.Should().Be(2);
+        A.CallTo(() =>
+                innerClient.GetOrCreatePseudonymFor(
+                    A<string>._,
+                    A<string>._,
+                    null,
+                    A<CancellationToken>._
+                )
+            )
+            .MustHaveHappenedTwiceExactly();
+    }
+
+    [Fact]
+    public void PseudonymCacheEntries_ShouldGetTheConfiguredExpirationInsteadOfHybridCachesOwn()
+    {
+        var inner = A.Fake<IMemoryCache>();
+        var innerEntry = A.Fake<ICacheEntry>();
+        A.CallTo(() => inner.CreateEntry("key")).Returns(innerEntry);
+        var sut = new PseudonymCache.EntryPolicyMemoryCache(
+            inner,
+            new CacheConfig { SlidingExpirationMinutes = 5, AbsoluteExpirationMinutes = 30 }
+        );
+
+        using (var entry = sut.CreateEntry("key"))
+        {
+            entry.Size = 1234;
+            entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(1);
+            entry.Value = "pseudonym";
+        }
+
+        innerEntry.Size.Should().Be(1);
+        innerEntry.SlidingExpiration.Should().Be(TimeSpan.FromMinutes(5));
+        innerEntry.AbsoluteExpirationRelativeToNow.Should().Be(TimeSpan.FromMinutes(30));
+        innerEntry.Value.Should().Be("pseudonym");
+        A.CallTo(() => innerEntry.Dispose()).MustHaveHappenedOnceExactly();
     }
 
     [Fact]
@@ -352,7 +599,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Returns("pseudonym");
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         await sut.GetOrCreatePseudonymFor(
             "value",
@@ -403,7 +650,7 @@ public class CachedPseudonymServiceClientTests
             )
             .Throws(failure);
 
-        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache(), CreateCacheConfig());
+        var sut = new CachedPseudonymServiceClient(innerClient, CreateCache());
 
         var act = () =>
             sut.GetOriginalValueFor(
@@ -426,9 +673,12 @@ public class CachedPseudonymServiceClientTests
             );
     }
 
-    private static IMemoryCache CreateCache()
+    private static HybridCache CreateCache()
     {
-        return new MemoryCache(new MemoryCacheOptions { SizeLimit = 1024 });
+        return PseudonymCache.Create(
+            new MemoryCache(new MemoryCacheOptions { SizeLimit = 1024 }),
+            CreateCacheConfig()
+        );
     }
 
     private static CacheConfig CreateCacheConfig()

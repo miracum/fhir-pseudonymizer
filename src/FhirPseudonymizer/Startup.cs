@@ -65,18 +65,26 @@ public class Startup
         // entries, estimated size), told apart by the dotnet.cache.name tag. Evictions are what
         // reveal a SizeLimit that's too small - which otherwise just shows up as extra calls to
         // the pseudonymization service or rebuilt anonymizer engines.
-        services.AddSingleton<IMemoryCache>(serviceProvider => new MemoryCache(
-            Options.Create(
-                new MemoryCacheOptions
-                {
-                    Name = "pseudonyms",
-                    SizeLimit = cacheConfig.SizeLimit,
-                    TrackStatistics = true,
-                }
-            ),
-            serviceProvider.GetRequiredService<ILoggerFactory>(),
-            serviceProvider.GetRequiredService<IMeterFactory>()
-        ));
+        services.AddKeyedSingleton<IMemoryCache>(PseudonymCache.ServiceKey, (serviceProvider, _) =>
+            new MemoryCache(
+                Options.Create(
+                    new MemoryCacheOptions
+                    {
+                        Name = "pseudonyms",
+                        SizeLimit = cacheConfig.SizeLimit,
+                        TrackStatistics = true,
+                    }
+                ),
+                serviceProvider.GetRequiredService<ILoggerFactory>(),
+                serviceProvider.GetRequiredService<IMeterFactory>()
+            )
+        );
+        services.AddKeyedSingleton(PseudonymCache.ServiceKey, (serviceProvider, key) =>
+            PseudonymCache.Create(
+                serviceProvider.GetRequiredKeyedService<IMemoryCache>(key),
+                cacheConfig
+            )
+        );
 
         var anonymizerEngineCacheConfig = appConfig.AnonymizerEngineCache;
         services.AddKeyedSingleton<IMemoryCache>(

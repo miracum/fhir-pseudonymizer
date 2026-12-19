@@ -5,7 +5,7 @@ using FhirPseudonymizer.Config;
 using Grpc.Core;
 using Grpc.Net.Client.Balancer;
 using Grpc.Net.Client.Configuration;
-using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Vfps.Protos;
 
@@ -232,8 +232,7 @@ public static class VfpsExtensions
         services.AddTransient<IPseudonymServiceClient>(
             serviceProvider => new CachedPseudonymServiceClient(
                 serviceProvider.GetRequiredService<VfpsPseudonymServiceClient>(),
-                serviceProvider.GetRequiredService<IMemoryCache>(),
-                serviceProvider.GetRequiredService<CacheConfig>()
+                serviceProvider.GetRequiredKeyedService<HybridCache>(PseudonymCache.ServiceKey)
             )
         );
 
