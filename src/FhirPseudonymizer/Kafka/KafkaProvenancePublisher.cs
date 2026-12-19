@@ -9,14 +9,14 @@ namespace FhirPseudonymizer.Kafka;
 
 public class KafkaProvenancePublisher : IProvenancePublisher
 {
-    private readonly IProducer<byte[], string> producer;
+    private readonly IProducer<byte[], byte[]> producer;
     private readonly KafkaConfig kafkaConfig;
     private readonly ILogger<KafkaProvenancePublisher> logger;
     private static readonly JsonSerializerOptions FhirJsonOptions =
         new JsonSerializerOptions().ForFhir(ModelInfo.ModelInspector);
 
     public KafkaProvenancePublisher(
-        IProducer<byte[], string> producer,
+        IProducer<byte[], byte[]> producer,
         KafkaConfig kafkaConfig,
         ILogger<KafkaProvenancePublisher> logger
     )
@@ -74,7 +74,7 @@ public class KafkaProvenancePublisher : IProvenancePublisher
     )
     {
         Bundle bundle;
-        Message<byte[], string> message;
+        Message<byte[], byte[]> message;
         try
         {
             bundle = ProvenanceFactory.CreateBundle(original, pseudonymized, DateTimeOffset.UtcNow);
@@ -108,7 +108,7 @@ public class KafkaProvenancePublisher : IProvenancePublisher
                         report.Error.IsError
                             ? new ProvenancePublishingException(
                                 $"Failed to deliver provenance bundle {bundle.Id} to topic {kafkaConfig.ProvenanceTopic}: {report.Error.Reason}",
-                                new ProduceException<byte[], string>(report.Error, report)
+                                new ProduceException<byte[], byte[]>(report.Error, report)
                             )
                             : null
                     ),
@@ -127,11 +127,11 @@ public class KafkaProvenancePublisher : IProvenancePublisher
         }
     }
 
-    private static Message<byte[], string> CreateMessage(Bundle bundle, Headers headers) =>
+    private static Message<byte[], byte[]> CreateMessage(Bundle bundle, Headers headers) =>
         new()
         {
             Key = Encoding.UTF8.GetBytes(bundle.Id),
-            Value = JsonSerializer.Serialize(bundle, FhirJsonOptions),
+            Value = JsonSerializer.SerializeToUtf8Bytes(bundle, FhirJsonOptions),
             Headers = headers,
         };
 }

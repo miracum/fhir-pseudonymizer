@@ -10,7 +10,7 @@ namespace FhirPseudonymizer.Tests.Kafka;
 public class KafkaProvenancePublisherTests
 {
     private static KafkaProvenancePublisher CreatePublisher(
-        IProducer<byte[], string> producer,
+        IProducer<byte[], byte[]> producer,
         string provenanceTopic = "provenance-topic"
     )
     {
@@ -24,53 +24,53 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public void Publish_WithPseudonymizedResource_ProducesProvenanceBundleToConfiguredTopic()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         var publisher = CreatePublisher(producer);
 
-        Message<byte[], string> producedMessage = null;
+        Message<byte[], byte[]> producedMessage = null;
         A.CallTo(() =>
                 producer.Produce(
                     "provenance-topic",
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string _,
-                    Message<byte[], string> message,
-                    Action<DeliveryReport<byte[], string>> _
+                    Message<byte[], byte[]> message,
+                    Action<DeliveryReport<byte[], byte[]>> _
                 ) => producedMessage = message
             );
 
         publisher.Publish(new Patient { Id = "456" }, new Patient { Id = "hashed-456" });
 
         producedMessage.Should().NotBeNull();
-        producedMessage.Value.Should().Contain("\"Patient/hashed-456\"");
-        producedMessage.Value.Should().Contain("\"Provenance\"");
+        Encoding.UTF8.GetString(producedMessage.Value).Should().Contain("\"Patient/hashed-456\"");
+        Encoding.UTF8.GetString(producedMessage.Value).Should().Contain("\"Provenance\"");
     }
 
     [Fact]
     public void Publish_ForwardsGivenHeadersOntoTheProducedMessage()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         var publisher = CreatePublisher(producer);
 
         var headers = new Headers { { "traceparent", "trace-123"u8.ToArray() } };
 
-        Message<byte[], string> producedMessage = null;
+        Message<byte[], byte[]> producedMessage = null;
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string _,
-                    Message<byte[], string> message,
-                    Action<DeliveryReport<byte[], string>> _
+                    Message<byte[], byte[]> message,
+                    Action<DeliveryReport<byte[], byte[]>> _
                 ) => producedMessage = message
             );
 
@@ -82,7 +82,7 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public void Publish_UsesTheBundlesIdAsTheKafkaMessageKey()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         var publisher = CreatePublisher(producer);
 
         var original = new Patient { Id = "456" };
@@ -93,19 +93,19 @@ public class KafkaProvenancePublisherTests
             .CreateBundle(original, pseudonymized, DateTimeOffset.UtcNow)
             .Id;
 
-        Message<byte[], string> producedMessage = null;
+        Message<byte[], byte[]> producedMessage = null;
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string _,
-                    Message<byte[], string> message,
-                    Action<DeliveryReport<byte[], string>> _
+                    Message<byte[], byte[]> message,
+                    Action<DeliveryReport<byte[], byte[]>> _
                 ) => producedMessage = message
             );
 
@@ -117,7 +117,7 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public void Publish_WithResourceWithoutId_DoesNotProduceAnything()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         var publisher = CreatePublisher(producer);
 
         publisher.Publish(null, new Patient());
@@ -125,8 +125,8 @@ public class KafkaProvenancePublisherTests
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .MustNotHaveHappened();
@@ -135,12 +135,12 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public void Publish_WhenProducerThrowsKafkaException_DoesNotThrow()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Throws(new KafkaException(ErrorCode.Local_Transport));
@@ -155,20 +155,20 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public async Task PublishAsync_ReportsSuccessOnlyOnceTheBrokerAcknowledgedTheProvenance()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
-        Action<DeliveryReport<byte[], string>> deliveryHandler = null;
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
+        Action<DeliveryReport<byte[], byte[]>> deliveryHandler = null;
         A.CallTo(() =>
                 producer.Produce(
                     "provenance-topic",
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string _,
-                    Message<byte[], string> _,
-                    Action<DeliveryReport<byte[], string>> handler
+                    Message<byte[], byte[]> _,
+                    Action<DeliveryReport<byte[], byte[]>> handler
                 ) => deliveryHandler = handler
             );
         var reported = new List<ProvenancePublishingException>();
@@ -185,7 +185,7 @@ public class KafkaProvenancePublisherTests
         reported.Should().BeEmpty();
 
         deliveryHandler(
-            new DeliveryReport<byte[], string> { Error = new Error(ErrorCode.NoError) }
+            new DeliveryReport<byte[], byte[]> { Error = new Error(ErrorCode.NoError) }
         );
 
         reported.Should().ContainSingle().Which.Should().BeNull();
@@ -194,22 +194,22 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public async Task PublishAsync_WhenTheBrokerRejectsTheProvenance_ReportsTheFailure()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string _,
-                    Message<byte[], string> _,
-                    Action<DeliveryReport<byte[], string>> handler
+                    Message<byte[], byte[]> _,
+                    Action<DeliveryReport<byte[], byte[]>> handler
                 ) =>
                     handler(
-                        new DeliveryReport<byte[], string>
+                        new DeliveryReport<byte[], byte[]>
                         {
                             Error = new Error(ErrorCode.TopicAuthorizationFailed),
                         }
@@ -230,18 +230,18 @@ public class KafkaProvenancePublisherTests
             .Should()
             .ContainSingle()
             .Which.InnerException.Should()
-            .BeOfType<ProduceException<byte[], string>>();
+            .BeOfType<ProduceException<byte[], byte[]>>();
     }
 
     [Fact]
     public async Task PublishAsync_WhenProducingThrows_ReportsTheFailureInsteadOfThrowing()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Throws(new KafkaException(ErrorCode.MsgSizeTooLarge));
@@ -262,12 +262,12 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public async Task PublishAsync_WhenTheProducerQueueIsFull_WaitsForRoomInsteadOfGivingUp()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Throws(new KafkaException(ErrorCode.Local_QueueFull))
@@ -275,11 +275,11 @@ public class KafkaProvenancePublisherTests
             .Then.Invokes(
                 (
                     string _,
-                    Message<byte[], string> _,
-                    Action<DeliveryReport<byte[], string>> handler
+                    Message<byte[], byte[]> _,
+                    Action<DeliveryReport<byte[], byte[]>> handler
                 ) =>
                     handler(
-                        new DeliveryReport<byte[], string> { Error = new Error(ErrorCode.NoError) }
+                        new DeliveryReport<byte[], byte[]> { Error = new Error(ErrorCode.NoError) }
                     )
             );
         var reported = new List<ProvenancePublishingException>();
@@ -297,8 +297,8 @@ public class KafkaProvenancePublisherTests
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .MustHaveHappenedTwiceExactly();
@@ -307,7 +307,7 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public async Task PublishAsync_WithNothingToDocument_ReportsSuccessRightAwayWithoutProducing()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         var reported = new List<ProvenancePublishingException>();
 
         await CreatePublisher(producer)
@@ -323,8 +323,8 @@ public class KafkaProvenancePublisherTests
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .MustNotHaveHappened();
@@ -355,7 +355,7 @@ public class KafkaProvenancePublisherTests
     [Fact]
     public void CapturePreImage_ReturnsSnapshotUnaffectedByLaterInPlaceMutation()
     {
-        var publisher = CreatePublisher(A.Fake<IProducer<byte[], string>>());
+        var publisher = CreatePublisher(A.Fake<IProducer<byte[], byte[]>>());
         var resource = new Patient { Id = "original-id" };
 
         var preImage = publisher.CapturePreImage(resource);

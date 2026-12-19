@@ -76,7 +76,7 @@ public class KafkaMessageProcessor
 
     private const int MinimumMessageKeyCryptoHashKeyLength = 32;
 
-    private readonly IProducer<byte[], string> producer;
+    private readonly IProducer<byte[], byte[]> producer;
     private readonly IAnonymizerEngine anonymizer;
     private readonly AnonymizationConfig anonymizationConfig;
     private readonly KafkaConfig kafkaConfig;
@@ -89,7 +89,7 @@ public class KafkaMessageProcessor
     private readonly byte[] messageKeyCryptoHashKey;
 
     public KafkaMessageProcessor(
-        IProducer<byte[], string> producer,
+        IProducer<byte[], byte[]> producer,
         IAnonymizerEngine anonymizer,
         AnonymizationConfig anonymizationConfig,
         KafkaConfig kafkaConfig,
@@ -180,7 +180,7 @@ public class KafkaMessageProcessor
     ///     <see cref="KafkaMessageOutcome.Abandoned" />.
     /// </summary>
     public async System.Threading.Tasks.Task ProcessAsync(
-        ConsumeResult<byte[], string> result,
+        ConsumeResult<byte[], byte[]> result,
         int attempt,
         Action<KafkaMessageOutcome> onCompleted,
         CancellationToken cancellationToken = default
@@ -190,7 +190,7 @@ public class KafkaMessageProcessor
 
         Resource preImage;
         Resource anonymized;
-        string output;
+        byte[] output;
 
         try
         {
@@ -199,7 +199,10 @@ public class KafkaMessageProcessor
                 result.Topic,
                 cancellationToken
             );
-            output = JsonSerializer.Serialize(anonymized, FhirJsonOptions);
+            // Read from and written as UTF-8 directly: the message never has to be transcoded to
+            // and from a UTF-16 string, which for a large bundle is an additional
+            // large-object-heap allocation twice its size each way.
+            output = JsonSerializer.SerializeToUtf8Bytes(anonymized, FhirJsonOptions);
         }
         catch (Exception exc) when (cancellationToken.IsCancellationRequested)
         {
@@ -242,7 +245,7 @@ public class KafkaMessageProcessor
             return;
         }
 
-        var message = new Message<byte[], string>
+        var message = new Message<byte[], byte[]>
         {
             Key = GetOutputKey(result.Message.Key),
             Value = output,
@@ -261,7 +264,7 @@ public class KafkaMessageProcessor
                 report =>
                     deliveries.ReportOutput(
                         report.Error.IsError
-                            ? new ProduceException<byte[], string>(report.Error, report)
+                            ? new ProduceException<byte[], byte[]>(report.Error, report)
                             : null
                     ),
                 cancellationToken
@@ -315,7 +318,7 @@ public class KafkaMessageProcessor
     ///     provenance is.
     /// </summary>
     private void OnDelivered(
-        ConsumeResult<byte[], string> result,
+        ConsumeResult<byte[], byte[]> result,
         PendingDeliveries deliveries,
         Action<KafkaMessageOutcome> onCompleted,
         long startTimestamp,
@@ -383,7 +386,7 @@ public class KafkaMessageProcessor
     ///     one that isn't valid FHIR (e.g. with an id containing characters FHIR doesn't allow, or
     ///     missing required elements) is rejected, and so ends up in the dead letter topic.
     /// </summary>
-    private static Resource ParseResource(string json)
+    private static Resource ParseResource(byte[] json)
     {
         return JsonSerializer.Deserialize<Resource>(json, FhirJsonOptions)
             ?? throw new JsonException("The message is the JSON literal 'null'.");
@@ -392,7 +395,7 @@ public class KafkaMessageProcessor
     private async System.Threading.Tasks.Task<(
         Resource PreImage,
         Resource Anonymized
-    )> AnonymizeAsync(string json, string sourceTopic, CancellationToken cancellationToken)
+    )> AnonymizeAsync(byte[] json, string sourceTopic, CancellationToken cancellationToken)
     {
         // Parsed afresh for every attempt: the anonymizer modifies the resource it is given in
         // place, so an attempt failing midway (e.g. after some of its pseudonymization calls
@@ -431,7 +434,7 @@ public class KafkaMessageProcessor
     ///     once that is acknowledged, or <see cref="KafkaMessageOutcome.Failed" /> if that fails too.
     /// </summary>
     private async System.Threading.Tasks.Task SendToDeadLetterTopicAsync(
-        ConsumeResult<byte[], string> result,
+        ConsumeResult<byte[], byte[]> result,
         Exception exc,
         Action<KafkaMessageOutcome> onCompleted,
         long startTimestamp,
@@ -455,7 +458,7 @@ public class KafkaMessageProcessor
             Encoding.UTF8.GetBytes(result.Offset.Value.ToString(CultureInfo.InvariantCulture))
         );
 
-        var message = new Message<byte[], string>
+        var message = new Message<byte[], byte[]>
         {
             Key = result.Message.Key,
             Value = result.Message.Value,
@@ -494,7 +497,7 @@ public class KafkaMessageProcessor
                 {
                     if (report.Error.IsError)
                     {
-                        Fail(new ProduceException<byte[], string>(report.Error, report));
+                        Fail(new ProduceException<byte[], byte[]>(report.Error, report));
                         return;
                     }
 

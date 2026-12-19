@@ -21,19 +21,19 @@ public class KafkaConsumerServiceTests
     /// <summary>
     ///     A message whose key and Patient id both identify it as "p{partition}-o{offset}".
     /// </summary>
-    private static ConsumeResult<byte[], string> Message(int partition, long offset)
+    private static ConsumeResult<byte[], byte[]> Message(int partition, long offset)
     {
         var id = $"p{partition}-o{offset}";
-        return new ConsumeResult<byte[], string>
+        return new ConsumeResult<byte[], byte[]>
         {
             TopicPartitionOffset = new TopicPartitionOffset(
                 InputPartition(partition),
                 new Offset(offset)
             ),
-            Message = new Message<byte[], string>
+            Message = new Message<byte[], byte[]>
             {
                 Key = Encoding.UTF8.GetBytes(id),
-                Value = $$"""{"resourceType":"Patient","id":"{{id}}"}""",
+                Value = Encoding.UTF8.GetBytes($$"""{"resourceType":"Patient","id":"{{id}}"}"""),
             },
         };
     }
@@ -464,7 +464,7 @@ public class KafkaConsumerServiceTests
     /// </summary>
     private sealed class ScriptedConsumer
     {
-        private readonly ConcurrentQueue<Func<ConsumeResult<byte[], string>>> script = new();
+        private readonly ConcurrentQueue<Func<ConsumeResult<byte[], byte[]>>> script = new();
         private Action<IReadOnlyList<TopicPartition>> onPartitionsAssigned;
         private Action<IReadOnlyList<TopicPartition>> onPartitionsRevoked;
 
@@ -483,18 +483,18 @@ public class KafkaConsumerServiceTests
                 });
         }
 
-        public IConsumer<byte[], string> Consumer { get; } = A.Fake<IConsumer<byte[], string>>();
+        public IConsumer<byte[], byte[]> Consumer { get; } = A.Fake<IConsumer<byte[], byte[]>>();
 
         public List<TopicPartitionOffset> StoredOffsets =>
             [
                 .. Fake.GetCalls(Consumer)
                     .Where(call =>
-                        call.Method.Name == nameof(IConsumer<byte[], string>.StoreOffset)
+                        call.Method.Name == nameof(IConsumer<byte[], byte[]>.StoreOffset)
                     )
                     .Select(call =>
                         call.Arguments[0] switch
                         {
-                            ConsumeResult<byte[], string> result => new TopicPartitionOffset(
+                            ConsumeResult<byte[], byte[]> result => new TopicPartitionOffset(
                                 result.TopicPartition,
                                 result.Offset + 1
                             ),
@@ -505,10 +505,10 @@ public class KafkaConsumerServiceTests
             ];
 
         public List<TopicPartition> PausedPartitions =>
-            CallsTo(nameof(IConsumer<byte[], string>.Pause));
+            CallsTo(nameof(IConsumer<byte[], byte[]>.Pause));
 
         public List<TopicPartition> ResumedPartitions =>
-            CallsTo(nameof(IConsumer<byte[], string>.Resume));
+            CallsTo(nameof(IConsumer<byte[], byte[]>.Resume));
 
         /// <summary>Hands out the given consumers, one per index.</summary>
         public static KafkaConsumerFactory Factory(params ScriptedConsumer[] consumers) =>
@@ -534,7 +534,7 @@ public class KafkaConsumerServiceTests
                 return null;
             });
 
-        public void Deliver(params ConsumeResult<byte[], string>[] results)
+        public void Deliver(params ConsumeResult<byte[], byte[]>[] results)
         {
             foreach (var result in results)
             {
@@ -574,15 +574,15 @@ public class KafkaConsumerServiceTests
             A.CallTo(() =>
                     Producer.Produce(
                         A<string>._,
-                        A<Message<byte[], string>>._,
-                        A<Action<DeliveryReport<byte[], string>>>._
+                        A<Message<byte[], byte[]>>._,
+                        A<Action<DeliveryReport<byte[], byte[]>>>._
                     )
                 )
                 .Invokes(
                     (
                         string topic,
-                        Message<byte[], string> message,
-                        Action<DeliveryReport<byte[], string>> deliveryHandler
+                        Message<byte[], byte[]> message,
+                        Action<DeliveryReport<byte[], byte[]>> deliveryHandler
                     ) =>
                     {
                         var key = Encoding.UTF8.GetString(message.Key);
@@ -591,7 +591,7 @@ public class KafkaConsumerServiceTests
                             key,
                             () =>
                                 deliveryHandler(
-                                    new DeliveryReport<byte[], string>
+                                    new DeliveryReport<byte[], byte[]>
                                     {
                                         Topic = topic,
                                         Message = message,
@@ -611,7 +611,7 @@ public class KafkaConsumerServiceTests
                 );
         }
 
-        public IProducer<byte[], string> Producer { get; } = A.Fake<IProducer<byte[], string>>();
+        public IProducer<byte[], byte[]> Producer { get; } = A.Fake<IProducer<byte[], byte[]>>();
 
         public ConcurrentQueue<ProducedMessage> Produced { get; } = new();
 

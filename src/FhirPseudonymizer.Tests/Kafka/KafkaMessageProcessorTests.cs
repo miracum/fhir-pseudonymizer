@@ -22,22 +22,22 @@ public class KafkaMessageProcessorTests
         new Patient { Id = "123" }
     );
 
-    private static ConsumeResult<byte[], string> CreateConsumeResult(
+    private static ConsumeResult<byte[], byte[]> CreateConsumeResult(
         string json,
         byte[] key = null,
         Headers headers = null
     )
     {
-        return new ConsumeResult<byte[], string>
+        return new ConsumeResult<byte[], byte[]>
         {
             TopicPartitionOffset = new TopicPartitionOffset(
                 new TopicPartition("input-topic", new Partition(0)),
                 new Offset(0)
             ),
-            Message = new Message<byte[], string>
+            Message = new Message<byte[], byte[]>
             {
                 Key = key,
-                Value = json,
+                Value = json is null ? null : Encoding.UTF8.GetBytes(json),
                 Headers = headers,
             },
         };
@@ -45,7 +45,7 @@ public class KafkaMessageProcessorTests
 
     private static KafkaMessageProcessor CreateProcessor(
         IAnonymizerEngine anonymizer,
-        IProducer<byte[], string> producer,
+        IProducer<byte[], byte[]> producer,
         KafkaConfig kafkaConfig = null,
         IProvenancePublisher provenancePublisher = null
     )
@@ -75,7 +75,7 @@ public class KafkaMessageProcessorTests
     private static Func<KafkaMessageProcessor> Constructing(KafkaConfig kafkaConfig) =>
         () =>
             new KafkaMessageProcessor(
-                A.Fake<IProducer<byte[], string>>(),
+                A.Fake<IProducer<byte[], byte[]>>(),
                 A.Fake<IAnonymizerEngine>(),
                 A.Fake<AnonymizationConfig>(),
                 kafkaConfig,
@@ -104,30 +104,30 @@ public class KafkaMessageProcessorTests
     ///     A producer that records every produced message and acknowledges it right away, failing
     ///     the delivery of those produced to one of <paramref name="failingTopics" />.
     /// </summary>
-    private static IProducer<byte[], string> CreateProducer(
-        out List<(string Topic, Message<byte[], string> Message)> produced,
+    private static IProducer<byte[], byte[]> CreateProducer(
+        out List<(string Topic, Message<byte[], byte[]> Message)> produced,
         params string[] failingTopics
     )
     {
-        var messages = new List<(string, Message<byte[], string>)>();
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var messages = new List<(string, Message<byte[], byte[]>)>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string topic,
-                    Message<byte[], string> message,
-                    Action<DeliveryReport<byte[], string>> deliveryHandler
+                    Message<byte[], byte[]> message,
+                    Action<DeliveryReport<byte[], byte[]>> deliveryHandler
                 ) =>
                 {
                     messages.Add((topic, message));
                     deliveryHandler?.Invoke(
-                        new DeliveryReport<byte[], string>
+                        new DeliveryReport<byte[], byte[]>
                         {
                             Topic = topic,
                             Message = message,
@@ -158,7 +158,7 @@ public class KafkaMessageProcessorTests
 
         produced.Should().ContainSingle();
         produced[0].Topic.Should().Be(OutputTopic);
-        produced[0].Message.Value.Should().Contain("\"id\":\"123\"");
+        Encoding.UTF8.GetString(produced[0].Message.Value).Should().Contain("\"id\":\"123\"");
     }
 
     [Fact]
@@ -275,20 +275,20 @@ public class KafkaMessageProcessorTests
     [Fact]
     public async Task ProcessAsync_ReportsProducedOnlyOnceTheBrokerAcknowledgedTheMessage()
     {
-        Action<DeliveryReport<byte[], string>> pendingDelivery = null;
-        var producer = A.Fake<IProducer<byte[], string>>();
+        Action<DeliveryReport<byte[], byte[]>> pendingDelivery = null;
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string _,
-                    Message<byte[], string> _,
-                    Action<DeliveryReport<byte[], string>> deliveryHandler
+                    Message<byte[], byte[]> _,
+                    Action<DeliveryReport<byte[], byte[]>> deliveryHandler
                 ) => pendingDelivery = deliveryHandler
             );
         var processor = CreateProcessor(CreatePassThroughAnonymizer(), producer);
@@ -304,7 +304,7 @@ public class KafkaMessageProcessorTests
         outcomes.Should().BeEmpty();
 
         pendingDelivery(
-            new DeliveryReport<byte[], string>
+            new DeliveryReport<byte[], byte[]>
             {
                 Topic = OutputTopic,
                 Error = new Error(ErrorCode.NoError),
@@ -312,6 +312,25 @@ public class KafkaMessageProcessorTests
         );
 
         outcomes.Should().Equal(KafkaMessageOutcome.Produced);
+    }
+
+    // Values are consumed as raw bytes rather than decoded to a string first, which used to
+    // replace invalid UTF-8 with U+FFFD - so the dead letter topic got a different message than
+    // the one that failed.
+    [Fact]
+    public async Task ProcessAsync_WithInvalidUtf8_SendsTheOriginalBytesToDeadLetterTopic()
+    {
+        var producer = CreateProducer(out var produced);
+        var processor = CreateProcessor(A.Fake<IAnonymizerEngine>(), producer);
+        byte[] invalidUtf8 = [.. """{"resourceType":"Patient","id":"""u8, 0xC3, 0x28, .. "\"}"u8];
+        var result = CreateConsumeResult(null);
+        result.Message.Value = invalidUtf8;
+
+        await processor.ProcessAsync(result, 1, _ => { }, TestContext.Current.CancellationToken);
+
+        produced.Should().ContainSingle();
+        produced[0].Topic.Should().Be(DeadLetterTopic);
+        produced[0].Message.Value.Should().Equal(invalidUtf8);
     }
 
     [Fact]
@@ -334,7 +353,7 @@ public class KafkaMessageProcessorTests
         topic.Should().Be(DeadLetterTopic);
         // not crypto-hashed: the dead letter topic gets the original message as it is
         deadLetterMessage.Key.Should().BeEquivalentTo(key);
-        deadLetterMessage.Value.Should().Be("not valid fhir json");
+        Encoding.UTF8.GetString(deadLetterMessage.Value).Should().Be("not valid fhir json");
         deadLetterMessage.Headers.Should().Contain(h => h.Key == "traceparent");
         deadLetterMessage.Headers.Should().Contain(h => h.Key == "x-error-type");
         deadLetterMessage
@@ -379,7 +398,7 @@ public class KafkaMessageProcessorTests
         );
 
         produced.Single().Topic.Should().Be(DeadLetterTopic);
-        produced.Single().Message.Value.Should().Be(json);
+        Encoding.UTF8.GetString(produced.Single().Message.Value).Should().Be(json);
         outcomes.Should().Equal(KafkaMessageOutcome.DeadLettered);
     }
 
@@ -408,7 +427,7 @@ public class KafkaMessageProcessorTests
 
         produced.Should().ContainSingle();
         produced[0].Topic.Should().Be(DeadLetterTopic);
-        produced[0].Message.Value.Should().Be(PatientJson);
+        Encoding.UTF8.GetString(produced[0].Message.Value).Should().Be(PatientJson);
         outcomes.Should().Equal(KafkaMessageOutcome.DeadLettered);
     }
 
@@ -427,7 +446,7 @@ public class KafkaMessageProcessorTests
         );
 
         produced.Select(p => p.Topic).Should().Equal(OutputTopic, DeadLetterTopic);
-        produced[1].Message.Value.Should().Be(PatientJson);
+        Encoding.UTF8.GetString(produced[1].Message.Value).Should().Be(PatientJson);
         outcomes.Should().Equal(KafkaMessageOutcome.DeadLettered);
     }
 
@@ -453,12 +472,12 @@ public class KafkaMessageProcessorTests
     [Fact]
     public async Task ProcessAsync_WhenProducingToTheDeadLetterTopicThrows_ReportsFailedWithoutThrowing()
     {
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Throws(new KafkaException(ErrorCode.Local_Transport));
@@ -484,31 +503,31 @@ public class KafkaMessageProcessorTests
     public async Task ProcessAsync_WhenTheProducerQueueIsFull_RetriesInsteadOfDeadLettering()
     {
         var attempts = 0;
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .Invokes(
                 (
                     string topic,
-                    Message<byte[], string> _,
-                    Action<DeliveryReport<byte[], string>> deliveryHandler
+                    Message<byte[], byte[]> _,
+                    Action<DeliveryReport<byte[], byte[]>> deliveryHandler
                 ) =>
                 {
                     if (++attempts < 3)
                     {
-                        throw new ProduceException<byte[], string>(
+                        throw new ProduceException<byte[], byte[]>(
                             new Error(ErrorCode.Local_QueueFull),
                             null
                         );
                     }
 
                     deliveryHandler(
-                        new DeliveryReport<byte[], string>
+                        new DeliveryReport<byte[], byte[]>
                         {
                             Topic = topic,
                             Error = new Error(ErrorCode.NoError),
@@ -530,8 +549,8 @@ public class KafkaMessageProcessorTests
         A.CallTo(() =>
                 producer.Produce(
                     DeadLetterTopic,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .MustNotHaveHappened();
@@ -557,7 +576,7 @@ public class KafkaMessageProcessorTests
             .ReturnsLazily((Resource r) => (Resource)r.DeepCopy());
         var processor = CreateProcessor(
             anonymizer,
-            A.Fake<IProducer<byte[], string>>(),
+            A.Fake<IProducer<byte[], byte[]>>(),
             provenancePublisher: provenancePublisher
         );
         var headers = new Headers { { "traceparent", "trace-123"u8.ToArray() } };
@@ -607,7 +626,7 @@ public class KafkaMessageProcessorTests
         var provenancePublisher = A.Fake<IProvenancePublisher>();
         var processor = CreateProcessor(
             A.Fake<IAnonymizerEngine>(),
-            A.Fake<IProducer<byte[], string>>(),
+            A.Fake<IProducer<byte[], byte[]>>(),
             provenancePublisher: provenancePublisher
         );
 
@@ -717,7 +736,7 @@ public class KafkaMessageProcessorTests
 
         produced.Select(p => p.Topic).Should().Equal(OutputTopic, DeadLetterTopic);
         var deadLetterMessage = produced[1].Message;
-        deadLetterMessage.Value.Should().Be(PatientJson);
+        Encoding.UTF8.GetString(deadLetterMessage.Value).Should().Be(PatientJson);
         deadLetterMessage
             .Headers.Should()
             .Contain(h =>
@@ -848,7 +867,7 @@ public class KafkaMessageProcessorTests
         await processor.ProcessAsync(result, 2, _ => { }, TestContext.Current.CancellationToken);
 
         attempt.Should().Be(2);
-        produced.Single().Message.Value.Should().Contain("\"id\":\"123-anonymized\"");
+        Encoding.UTF8.GetString(produced.Single().Message.Value).Should().Contain("\"id\":\"123-anonymized\"");
     }
 
     [Fact]
@@ -868,7 +887,7 @@ public class KafkaMessageProcessorTests
                     new InvalidOperationException()
                 )
             );
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         var processor = CreateProcessor(anonymizer, producer);
 
         using var cts = new CancellationTokenSource();
@@ -886,8 +905,8 @@ public class KafkaMessageProcessorTests
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .MustNotHaveHappened();
@@ -913,7 +932,7 @@ public class KafkaMessageProcessorTests
                     throw new ObjectDisposedException("MemoryCache");
                 }
             );
-        var producer = A.Fake<IProducer<byte[], string>>();
+        var producer = A.Fake<IProducer<byte[], byte[]>>();
         var processor = CreateProcessor(anonymizer, producer);
 
         var outcomes = new List<KafkaMessageOutcome>();
@@ -928,8 +947,8 @@ public class KafkaMessageProcessorTests
         A.CallTo(() =>
                 producer.Produce(
                     A<string>._,
-                    A<Message<byte[], string>>._,
-                    A<Action<DeliveryReport<byte[], string>>>._
+                    A<Message<byte[], byte[]>>._,
+                    A<Action<DeliveryReport<byte[], byte[]>>>._
                 )
             )
             .MustNotHaveHappened();
@@ -940,7 +959,7 @@ public class KafkaMessageProcessorTests
     {
         var processor = CreateProcessor(
             A.Fake<IAnonymizerEngine>(),
-            A.Fake<IProducer<byte[], string>>()
+            A.Fake<IProducer<byte[], byte[]>>()
         );
 
         processor.GetOutputTopic("input-topic").Should().Be("pseudonymized.input-topic");
@@ -951,7 +970,7 @@ public class KafkaMessageProcessorTests
     {
         var processor = CreateProcessor(
             A.Fake<IAnonymizerEngine>(),
-            A.Fake<IProducer<byte[], string>>(),
+            A.Fake<IProducer<byte[], byte[]>>(),
             new KafkaConfig
             {
                 OutputTopicPattern = "^fhir\\.",
@@ -967,7 +986,7 @@ public class KafkaMessageProcessorTests
     {
         var processor = CreateProcessor(
             A.Fake<IAnonymizerEngine>(),
-            A.Fake<IProducer<byte[], string>>()
+            A.Fake<IProducer<byte[], byte[]>>()
         );
 
         processor
@@ -981,7 +1000,7 @@ public class KafkaMessageProcessorTests
     {
         var processor = CreateProcessor(
             A.Fake<IAnonymizerEngine>(),
-            A.Fake<IProducer<byte[], string>>(),
+            A.Fake<IProducer<byte[], byte[]>>(),
             new KafkaConfig { Consumer = new ConsumerConfig { GroupId = "my-group" } }
         );
 

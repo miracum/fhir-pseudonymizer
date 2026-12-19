@@ -34,7 +34,7 @@ public class ProvenanceWithRealEngineTests
     private static KafkaProvenancePublisher CreatePublisher()
     {
         return new KafkaProvenancePublisher(
-            A.Fake<IProducer<byte[], string>>(),
+            A.Fake<IProducer<byte[], byte[]>>(),
             new KafkaConfig { ProvenanceTopic = "provenance-topic" },
             A.Fake<ILogger<KafkaProvenancePublisher>>()
         );

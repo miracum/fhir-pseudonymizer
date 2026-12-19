@@ -13,7 +13,7 @@ namespace FhirPseudonymizer.Kafka;
 ///     rebalance assigns, revokes, or loses partitions. The callbacks run on whichever thread is
 ///     calling <see cref="IConsumer{TKey,TValue}.Consume(TimeSpan)" />.
 /// </summary>
-public delegate IConsumer<byte[], string> KafkaConsumerFactory(
+public delegate IConsumer<byte[], byte[]> KafkaConsumerFactory(
     int index,
     Action<IReadOnlyList<TopicPartition>> onPartitionsAssigned,
     Action<IReadOnlyList<TopicPartition>> onPartitionsRevoked,
@@ -170,7 +170,7 @@ public class KafkaConsumerService : BackgroundService
         );
 
         private readonly Dictionary<TopicPartition, PartitionState> partitions = [];
-        private IConsumer<byte[], string> consumer;
+        private IConsumer<byte[], byte[]> consumer;
         private WorkItem failedItem;
 
         public void Run(CancellationToken stoppingToken)
@@ -226,7 +226,7 @@ public class KafkaConsumerService : BackgroundService
         {
             while (!stoppingToken.IsCancellationRequested && failedItem is null)
             {
-                ConsumeResult<byte[], string> result;
+                ConsumeResult<byte[], byte[]> result;
 
                 try
                 {
@@ -251,7 +251,7 @@ public class KafkaConsumerService : BackgroundService
             }
         }
 
-        private void Handle(ConsumeResult<byte[], string> result, CancellationToken stoppingToken)
+        private void Handle(ConsumeResult<byte[], byte[]> result, CancellationToken stoppingToken)
         {
             if (!partitions.TryGetValue(result.TopicPartition, out var partition))
             {
@@ -602,11 +602,11 @@ public class KafkaConsumerService : BackgroundService
             PartitionsAssignedGauge.Record(partitions.Count, new TagList { { "consumer", index } });
     }
 
-    private sealed class WorkItem(ConsumeResult<byte[], string> result, PartitionState partition)
+    private sealed class WorkItem(ConsumeResult<byte[], byte[]> result, PartitionState partition)
     {
         private int outcome = -1;
 
-        public ConsumeResult<byte[], string> Result { get; } = result;
+        public ConsumeResult<byte[], byte[]> Result { get; } = result;
 
         public PartitionState Partition { get; } = partition;
 
@@ -649,7 +649,7 @@ public class KafkaConsumerService : BackgroundService
         public PendingRetry PendingRetry { get; set; }
 
         /// <summary>Messages that came in while one was waiting to be retried, in offset order.</summary>
-        public Queue<ConsumeResult<byte[], string>> HeldBack { get; } = new();
+        public Queue<ConsumeResult<byte[], byte[]>> HeldBack { get; } = new();
 
         public bool IsPaused { get; set; }
 

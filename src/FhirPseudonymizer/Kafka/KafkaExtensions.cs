@@ -15,10 +15,10 @@ public static class KafkaExtensions
     ///     keep up - is waited out instead of being treated as a failure of this message.
     /// </summary>
     public static async Task ProduceWaitingForRoomAsync(
-        this IProducer<byte[], string> producer,
+        this IProducer<byte[], byte[]> producer,
         string topic,
-        Message<byte[], string> message,
-        Action<DeliveryReport<byte[], string>> deliveryHandler,
+        Message<byte[], byte[]> message,
+        Action<DeliveryReport<byte[], byte[]>> deliveryHandler,
         CancellationToken cancellationToken
     )
     {
@@ -87,7 +87,7 @@ public static class KafkaExtensions
                     .GetRequiredService<ILoggerFactory>()
                     .CreateLogger("FhirPseudonymizer.Kafka.Consumer");
 
-                return new ConsumerBuilder<byte[], string>(CreateConsumerConfig(kafkaConfig, index))
+                return new ConsumerBuilder<byte[], byte[]>(CreateConsumerConfig(kafkaConfig, index))
                     .SetPartitionsAssignedHandler(
                         (_, partitions) => onPartitionsAssigned(partitions)
                     )
@@ -128,7 +128,7 @@ public static class KafkaExtensions
                 .GetRequiredService<ILoggerFactory>()
                 .CreateLogger("FhirPseudonymizer.Kafka.Producer");
 
-            return new ProducerBuilder<byte[], string>(CreateProducerConfig(kafkaConfig))
+            return new ProducerBuilder<byte[], byte[]>(CreateProducerConfig(kafkaConfig))
                 .SetErrorHandler((_, error) => LogClientError(logger, error))
                 .SetLogHandler((_, message) => LogClientMessage(logger, message))
                 .Build();
