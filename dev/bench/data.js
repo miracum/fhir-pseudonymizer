@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796552000257,
+  "lastUpdate": 1797898751186,
   "repoUrl": "https://github.com/miracum/fhir-pseudonymizer",
   "entries": {
     "Benchmark": [
@@ -9642,6 +9642,144 @@ window.BENCHMARK_DATA = {
             "value": 261131107,
             "unit": "ns",
             "range": "± 5501438.593720282"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "19c1392898328dc5cd64eb8a851649e84165a075",
+          "message": "chore(deps): update dependency yamldotnet to 18.1.2 [security] (#499)\n\nThis PR contains the following updates:\n\n| Package | Change |\n[Age](https://docs.renovatebot.com/merge-confidence/) |\n[Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [YamlDotNet](https://redirect.github.com/aaubry/YamlDotNet/wiki)\n([source](https://redirect.github.com/aaubry/YamlDotNet)) | `18.1.0` →\n`18.1.2` |\n![age](https://developer.mend.io/api/mc/badges/age/nuget/YamlDotNet/18.1.2?slim=true)\n|\n![confidence](https://developer.mend.io/api/mc/badges/confidence/nuget/YamlDotNet/18.1.0/18.1.2?slim=true)\n|\n\n---\n\n### YamlDotNet: recursive node hashing can cause stack exhaustion\n[CVE-2026-142212](https://nvd.nist.gov/vuln/detail/CVE-2026-142212) /\n[GHSA-r5w3-c3gf-w53h](https://redirect.github.com/advisories/GHSA-r5w3-c3gf-w53h)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nYamlDotNet before 18.1.2 contains an uncontrolled recursion\nvulnerability in YamlSequenceNode and YamlMappingNode GetHashCode that\nallows unauthenticated remote attackers to crash applications using\nYamlStream.Load. Attackers can supply a tiny YAML document with a\nself-aliasing anchored sequence used as a mapping key, triggering an\nuncatchable StackOverflowException that terminates the hosting process.\n\n#### Severity\n- CVSS Score: 8.7 / 10 (High)\n- Vector String:\n`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`\n\n#### References\n-\n[https://nvd.nist.gov/vuln/detail/CVE-2026-142212](https://nvd.nist.gov/vuln/detail/CVE-2026-142212)\n-\n[https://github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlMappingNode.cs#L76-L82](https://redirect.github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlMappingNode.cs#L76-L82)\n-\n[https://github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlNode.cs#L65-L101](https://redirect.github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlNode.cs#L65-L101)\n-\n[https://github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlSequenceNode.cs#L203-L212](https://redirect.github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlSequenceNode.cs#L203-L212)\n-\n[https://www.vulncheck.com/advisories/yamldotnet-through-18.1.0-uncontrolled-recursion-via-self-aliasing-mapping-key](https://www.vulncheck.com/advisories/yamldotnet-through-18.1.0-uncontrolled-recursion-via-self-aliasing-mapping-key)\n-\n[https://github.com/YamlDotNet/YamlDotNet/issues/1170](https://redirect.github.com/YamlDotNet/YamlDotNet/issues/1170)\n-\n[https://github.com/YamlDotNet/YamlDotNet/pull/1182](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1182)\n-\n[https://github.com/YamlDotNet/YamlDotNet/commit/58538f2f142f92921f7c4844b7a9bf9d82527d3b](https://redirect.github.com/YamlDotNet/YamlDotNet/commit/58538f2f142f92921f7c4844b7a9bf9d82527d3b)\n-\n[https://github.com/YamlDotNet/YamlDotNet/releases/tag/v18.1.2](https://redirect.github.com/YamlDotNet/YamlDotNet/releases/tag/v18.1.2)\n-\n[https://github.com/advisories/GHSA-r5w3-c3gf-w53h](https://redirect.github.com/advisories/GHSA-r5w3-c3gf-w53h)\n\nThis data is provided by the [GitHub Advisory\nDatabase](https://redirect.github.com/advisories/GHSA-r5w3-c3gf-w53h)\n([CC-BY\n4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md)).\n</details>\n\n---\n\n### Release Notes\n\n<details>\n<summary>aaubry/YamlDotNet (YamlDotNet)</summary>\n\n###\n[`v18.1.2`](https://redirect.github.com/YamlDotNet/YamlDotNet/releases/tag/v18.1.2):\nRelease 18.1.2\n\n#### What's Changed\n\n- Fix CVE-2026-142212 by\n[@&#8203;EdwardCooke](https://redirect.github.com/EdwardCooke) in\n[YamlDotNet#1182](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1182)\n\n**Full Changelog**:\n<https://github.com/YamlDotNet/YamlDotNet/compare/v18.1.1...v18.1.2>\n\n###\n[`v18.1.1`](https://redirect.github.com/YamlDotNet/YamlDotNet/releases/tag/v18.1.1):\nRelease 18.1.1\n\n#### What's Changed\n\n- More unbounded recursion by\n[@&#8203;EdwardCooke](https://redirect.github.com/EdwardCooke) in\n[YamlDotNet#1131](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1131)\n- Preserve literal scalars during type inference by\n[@&#8203;onuracar-dev](https://redirect.github.com/onuracar-dev) in\n[YamlDotNet#1130](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1130)\n- Fix IndexOutOfRangeException when applying a naming convention to an\nempty string by\n[@&#8203;vjymisal0](https://redirect.github.com/vjymisal0) in\n[YamlDotNet#1128](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1128)\n- Quote string scalars that resolve to null\n([#&#8203;493](https://redirect.github.com/aaubry/YamlDotNet/issues/493))\nby [@&#8203;binggao1230](https://redirect.github.com/binggao1230) in\n[YamlDotNet#1126](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1126)\n- Quote scalars with a leading or trailing tab by\n[@&#8203;binggao1230](https://redirect.github.com/binggao1230) in\n[YamlDotNet#1125](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1125)\n- Cache the per-property key node when serializing by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1123](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1123)\n- Add GitHub Actions CI for pull request builds by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1122](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1122)\n- Avoid per-key allocations in GetProperty by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1121](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1121)\n- Cache custom attribute lookups per property descriptor by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1120](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1120)\n- Improve benchmark suite for performance work by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1119](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1119)\n- Use commit sha and dependabot by\n[@&#8203;EdwardCooke](https://redirect.github.com/EdwardCooke) in\n[YamlDotNet#1134](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1134)\n- Bump github/codeql-action/init from 4.38.0 to 4.39.5 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[YamlDotNet#1169](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1169)\n- Use sha hashes and latest versions for actions by\n[@&#8203;EdwardCooke](https://redirect.github.com/EdwardCooke) in\n[YamlDotNet#1172](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1172)\n- Detect the end of input when its length is a multiple of the buffer\nsize by [@&#8203;EnesKartal](https://redirect.github.com/EnesKartal) in\n[YamlDotNet#1160](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1160)\n- Round-trip rectangular arrays as nested sequences by\n[@&#8203;Sinkleberg](https://redirect.github.com/Sinkleberg) in\n[YamlDotNet#1157](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1157)\n- Fix block scalar chomping for CRLF and newline-only values by\n[@&#8203;Sinkleberg](https://redirect.github.com/Sinkleberg) in\n[YamlDotNet#1156](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1156)\n- Respect the declared accessibility of the static context by\n[@&#8203;MarcelRoozekrans](https://redirect.github.com/MarcelRoozekrans)\nin\n[YamlDotNet#1152](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1152)\n- Cache pooled StringBuilders per thread by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1150](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1150)\n- Add a benchmark for parsing many small documents by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1146](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1146)\n- Avoid a tag directive collection per parser when only default tags are\nused by [@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1149](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1149)\n- Reduce per-character work in the scanner by\n[@&#8203;lahma](https://redirect.github.com/lahma) in\n[YamlDotNet#1147](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1147)\n- Suppress obsolete warnings in the static generator output by\n[@&#8203;akashchamp](https://redirect.github.com/akashchamp) in\n[YamlDotNet#1144](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1144)\n- Allow spaces in leading empty lines of block scalars by\n[@&#8203;rebaseandpanic](https://redirect.github.com/rebaseandpanic) in\n[YamlDotNet#1143](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1143)\n- Emit a Key token for empty keys in nested block mappings by\n[@&#8203;mayuriphad](https://redirect.github.com/mayuriphad) in\n[YamlDotNet#1142](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1142)\n- Fix inference of untagged numbers with underscores by\n[@&#8203;SparkUiX](https://redirect.github.com/SparkUiX) in\n[YamlDotNet#1137](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1137)\n- fix(SourceGenerator): SymbolExtensions to preserve nested type names\nin generated context by\n[@&#8203;IvanJosipovic](https://redirect.github.com/IvanJosipovic) in\n[YamlDotNet#1136](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1136)\n- Fix InvalidOperationException when serializing a nullable static type\nby [@&#8203;ethanstoner](https://redirect.github.com/ethanstoner) in\n[YamlDotNet#1135](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1135)\n- Serialize types implementing only IReadOnlyDictionary<,> as mappings\nby [@&#8203;youdie006](https://redirect.github.com/youdie006) in\n[YamlDotNet#1127](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1127)\n\n#### New Contributors\n\n- [@&#8203;onuracar-dev](https://redirect.github.com/onuracar-dev) made\ntheir first contribution in\n[YamlDotNet#1130](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1130)\n- [@&#8203;vjymisal0](https://redirect.github.com/vjymisal0) made their\nfirst contribution in\n[YamlDotNet#1128](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1128)\n- [@&#8203;binggao1230](https://redirect.github.com/binggao1230) made\ntheir first contribution in\n[YamlDotNet#1126](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1126)\n- [@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot]\nmade their first contribution in\n[YamlDotNet#1169](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1169)\n- [@&#8203;EnesKartal](https://redirect.github.com/EnesKartal) made\ntheir first contribution in\n[YamlDotNet#1160](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1160)\n- [@&#8203;Sinkleberg](https://redirect.github.com/Sinkleberg) made\ntheir first contribution in\n[YamlDotNet#1157](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1157)\n-\n[@&#8203;MarcelRoozekrans](https://redirect.github.com/MarcelRoozekrans)\nmade their first contribution in\n[YamlDotNet#1152](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1152)\n- [@&#8203;akashchamp](https://redirect.github.com/akashchamp) made\ntheir first contribution in\n[YamlDotNet#1144](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1144)\n- [@&#8203;rebaseandpanic](https://redirect.github.com/rebaseandpanic)\nmade their first contribution in\n[YamlDotNet#1143](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1143)\n- [@&#8203;mayuriphad](https://redirect.github.com/mayuriphad) made\ntheir first contribution in\n[YamlDotNet#1142](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1142)\n- [@&#8203;SparkUiX](https://redirect.github.com/SparkUiX) made their\nfirst contribution in\n[YamlDotNet#1137](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1137)\n- [@&#8203;IvanJosipovic](https://redirect.github.com/IvanJosipovic)\nmade their first contribution in\n[YamlDotNet#1136](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1136)\n- [@&#8203;ethanstoner](https://redirect.github.com/ethanstoner) made\ntheir first contribution in\n[YamlDotNet#1135](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1135)\n- [@&#8203;youdie006](https://redirect.github.com/youdie006) made their\nfirst contribution in\n[YamlDotNet#1127](https://redirect.github.com/YamlDotNet/YamlDotNet/pull/1127)\n\n**Full Changelog**:\n<https://github.com/YamlDotNet/YamlDotNet/compare/v18.1.0...v18.1.1>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - At any time (no schedule defined)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update\nagain.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/miracum/fhir-pseudonymizer).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40Ny4xIiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuNDcuMSJ9-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-22T00:09:46Z",
+          "tree_id": "274123ce789cbbe595f5128c03eb73d5c01e3315",
+          "url": "https://github.com/miracum/fhir-pseudonymizer/commit/19c1392898328dc5cd64eb8a851649e84165a075"
+        },
+        "date": 1797898750099,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizationBenchmarks.AnonymizeLargeBundleWithComplexConfig",
+            "value": 134387868.23333332,
+            "unit": "ns",
+            "range": "± 1211984.1566033529"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseAnonymizationYamlFromString",
+            "value": 1803662.0779947916,
+            "unit": "ns",
+            "range": "± 9208.607777705245"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Encrypt",
+            "value": 2726.6392753601076,
+            "unit": "ns",
+            "range": "± 6.578246943829769"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.HmacSha256",
+            "value": 1416.7864873250326,
+            "unit": "ns",
+            "range": "± 9.070110948025212"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseHipaaAnonymizationYamlFromString",
+            "value": 23828765.504166666,
+            "unit": "ns",
+            "range": "± 119717.40823599717"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Decrypt",
+            "value": 1868.1431739807128,
+            "unit": "ns",
+            "range": "± 7.240051307862188"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.Blake3",
+            "value": 313.0170584996541,
+            "unit": "ns",
+            "range": "± 1.2614058125876764"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 911480690.3333334,
+            "unit": "ns",
+            "range": "± 32169416.031218227"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 2102309844.6666667,
+            "unit": "ns",
+            "range": "± 11560940.068137035"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 935373700.3333334,
+            "unit": "ns",
+            "range": "± 21721428.84184607"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 2292949675,
+            "unit": "ns",
+            "range": "± 4425548.432034611"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 934250780.3333334,
+            "unit": "ns",
+            "range": "± 11097285.549264934"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 1653495286,
+            "unit": "ns",
+            "range": "± 22638661.283987332"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 129417334.66666667,
+            "unit": "ns",
+            "range": "± 17713560.177039858"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 420185956.3333333,
+            "unit": "ns",
+            "range": "± 14324230.50045385"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 128587938.66666667,
+            "unit": "ns",
+            "range": "± 16292651.88816309"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 486149834.6666667,
+            "unit": "ns",
+            "range": "± 7002036.831258768"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 125348839.66666667,
+            "unit": "ns",
+            "range": "± 17241034.128766183"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 276805348.3333333,
+            "unit": "ns",
+            "range": "± 4765697.572384586"
           }
         ]
       }
