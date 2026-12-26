@@ -1,5 +1,38 @@
 # Changelog
 
+## [3.3.1](https://github.com/miracum/fhir-pseudonymizer/compare/v3.3.0...v3.3.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#495](https://github.com/miracum/fhir-pseudonymizer/issues/495)) ([c9fdad0](https://github.com/miracum/fhir-pseudonymizer/commit/c9fdad01e05f9283e9110d7a3d89345052d0da1a))
+* **deps:** update all non-major dependencies ([#501](https://github.com/miracum/fhir-pseudonymizer/issues/501)) ([625e9cc](https://github.com/miracum/fhir-pseudonymizer/commit/625e9cc790cd8f68e42658d190b050cb4483d07d))
+* **deps:** update all non-major dependencies ([#504](https://github.com/miracum/fhir-pseudonymizer/issues/504)) ([c272dc4](https://github.com/miracum/fhir-pseudonymizer/commit/c272dc4006a54574847ca4c568864780056f9c7b))
+* **deps:** update all non-major dependencies ([#509](https://github.com/miracum/fhir-pseudonymizer/issues/509)) ([66dc605](https://github.com/miracum/fhir-pseudonymizer/commit/66dc6059dc2bc307fa89cb9fffb3739aab8586e6))
+* document and support way to configure longer keys ([#492](https://github.com/miracum/fhir-pseudonymizer/issues/492)) ([32093f8](https://github.com/miracum/fhir-pseudonymizer/commit/32093f8a7d34bdeb34f5224ecfdc53378d796a65))
+
+
+### Documentation
+
+* document security model ([#490](https://github.com/miracum/fhir-pseudonymizer/issues/490)) ([0c86460](https://github.com/miracum/fhir-pseudonymizer/commit/0c86460699b2539d550ec4ce5c2c8929b8784c9a))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#500](https://github.com/miracum/fhir-pseudonymizer/issues/500)) ([21ec9ce](https://github.com/miracum/fhir-pseudonymizer/commit/21ec9ce7d4fb7d69ea81b9b0b3faf9adb427afb7))
+* **deps:** lock file maintenance ([#507](https://github.com/miracum/fhir-pseudonymizer/issues/507)) ([7e4ee4e](https://github.com/miracum/fhir-pseudonymizer/commit/7e4ee4e9dfcf3da5a934d33bc44183eafb4f1756))
+* **deps:** update all digest updates ([#493](https://github.com/miracum/fhir-pseudonymizer/issues/493)) ([8107088](https://github.com/miracum/fhir-pseudonymizer/commit/8107088f9e78fee779eefa4a4b7cc29b8f66fcd0))
+* **deps:** update dependency microsoft.extensions.http.resilience to v11 ([#496](https://github.com/miracum/fhir-pseudonymizer/issues/496)) ([8cd2a65](https://github.com/miracum/fhir-pseudonymizer/commit/8cd2a65d7e1f231194a0d0010a49a4dcc48958e5))
+* **deps:** update dependency swashbuckle.aspnetcore to v11 ([#497](https://github.com/miracum/fhir-pseudonymizer/issues/497)) ([b8613b5](https://github.com/miracum/fhir-pseudonymizer/commit/b8613b5fabfe7329256370e7ed873693ce861118))
+* **deps:** update dependency verify.tool to v1 ([#498](https://github.com/miracum/fhir-pseudonymizer/issues/498)) ([797a586](https://github.com/miracum/fhir-pseudonymizer/commit/797a586e31ba2bf16fe3d9c3711bde239e272eab))
+* **deps:** update dependency yamldotnet to 18.1.2 [security] ([#499](https://github.com/miracum/fhir-pseudonymizer/issues/499)) ([19c1392](https://github.com/miracum/fhir-pseudonymizer/commit/19c1392898328dc5cd64eb8a851649e84165a075))
+* **deps:** update docker.io/library/postgres docker tag to v19 ([#505](https://github.com/miracum/fhir-pseudonymizer/issues/505)) ([48a5732](https://github.com/miracum/fhir-pseudonymizer/commit/48a57320c793d7b8489e25ba8f983e0a5199d8e3))
+* **deps:** update github-actions ([#494](https://github.com/miracum/fhir-pseudonymizer/issues/494)) ([39fa5d7](https://github.com/miracum/fhir-pseudonymizer/commit/39fa5d7768c16633342443eb9e21015127d75b79))
+* **deps:** update github-actions ([#503](https://github.com/miracum/fhir-pseudonymizer/issues/503)) ([014e61e](https://github.com/miracum/fhir-pseudonymizer/commit/014e61e6f0470fca4f3a2a0d4b809af34a946945))
+* **deps:** update github-actions ([#508](https://github.com/miracum/fhir-pseudonymizer/issues/508)) ([e84bbec](https://github.com/miracum/fhir-pseudonymizer/commit/e84bbec3474fc2e59b0bc91ed34ad2fbe13903c7))
+* **deps:** update marocchino/sticky-pull-request-comment action to v4 ([#506](https://github.com/miracum/fhir-pseudonymizer/issues/506)) ([d141d88](https://github.com/miracum/fhir-pseudonymizer/commit/d141d88e7738899fa5077646af973e037174e894))
+* **deps:** update quay.io/keycloak/keycloak:26.8.4 docker digest to d6fa62c ([#502](https://github.com/miracum/fhir-pseudonymizer/issues/502)) ([53f296b](https://github.com/miracum/fhir-pseudonymizer/commit/53f296bc7db891fafbb0af87cd28775bc6e57539))
+
 ## [3.3.0](https://github.com/miracum/fhir-pseudonymizer/compare/v3.2.0...v3.3.0) (2026-11-20)
 
 
