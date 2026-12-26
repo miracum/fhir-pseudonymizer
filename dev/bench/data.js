@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798319146906,
+  "lastUpdate": 1798320944651,
   "repoUrl": "https://github.com/miracum/fhir-pseudonymizer",
   "entries": {
     "Benchmark": [
@@ -10608,6 +10608,144 @@ window.BENCHMARK_DATA = {
             "value": 237580842,
             "unit": "ns",
             "range": "± 29778516.784984794"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "e84bbec3474fc2e59b0bc91ed34ad2fbe13903c7",
+          "message": "chore(deps): update github-actions (#508)\n\n> [!IMPORTANT]\nMend-hosted Renovate will be moving to a proxy for Maven Central in\nearly 2027.\n>\n>Learn more [about why we're making the change, and the dates we're\ncurrently targeting in the announcement\nthread](https://redirect.github.com/renovatebot/renovate/discussions/48599).\n<hr>\n\nThis PR contains the following updates:\n\n| Package | Type | Update | Change |\n|---|---|---|---|\n|\n[actions/upload-pages-artifact](https://redirect.github.com/actions/upload-pages-artifact)\n| action | patch | `v5.0.0` → `v5.0.1` |\n|\n[github/codeql-action](https://redirect.github.com/github/codeql-action)\n| action | patch | `v4.39.6` → `v4.39.7` |\n|\n[googleapis/release-please-action](https://redirect.github.com/googleapis/release-please-action)\n| action | patch | `v5.0.2` → `v5.0.4` |\n|\n[marocchino/sticky-pull-request-comment](https://redirect.github.com/marocchino/sticky-pull-request-comment)\n| action | patch | `v4.0.0` → `v4.0.2` |\n\n---\n\n### Release Notes\n\n<details>\n<summary>actions/upload-pages-artifact</summary>\n\n###\n[`v5.0.1`](https://redirect.github.com/actions/upload-pages-artifact/releases/tag/v5.0.1)\n\n[Compare\nSource](https://redirect.github.com/actions/upload-pages-artifact/compare/v5.0.0...v5.0.1)\n\n### Changelog\n\n- Fix macOS artifact comparison test\n[@&#8203;adwitiyagoyal](https://redirect.github.com/adwitiyagoyal)\n([#&#8203;168](https://redirect.github.com/actions/upload-pages-artifact/issues/168))\n- Bump actions/download-artifact from 4 to 8\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\n([#&#8203;150](https://redirect.github.com/actions/upload-pages-artifact/issues/150))\n- Bump the non-breaking-changes group across 1 directory with 3 updates\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\n([#&#8203;148](https://redirect.github.com/actions/upload-pages-artifact/issues/148))\n\nSee details of [all code\nchanges](https://redirect.github.com/actions/upload-pages-artifact/compare/v5.0.0...v5.0.1)\nsince previous release.\n\n</details>\n\n<details>\n<summary>github/codeql-action</summary>\n\n###\n[`v4.39.7`](https://redirect.github.com/github/codeql-action/releases/tag/v4.39.7)\n\n[Compare\nSource](https://redirect.github.com/github/codeql-action/compare/v4.39.6...v4.39.7)\n\n- This release of the CodeQL Action addresses the\n[GHSA-r4rr-x8p7-qv2x](https://redirect.github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x)\nsecurity vulnerability, which allowed registry and external repository\ntokens provided to the `codeql-action/init` action to be exposed through\nlater job steps, debug artifacts, or the Actions cache under some\ncircumstances. Default Setup will automatically use this version of the\nCodeQL Action. For custom workflows, we recommend upgrading to this\nversion of the CodeQL Action as soon as possible. See the security\nadvisory for more information.\n- With this version of the CodeQL Action, debug artifacts and overlay\nanalysis (formerly known as improved incremental analysis) are only\navailable if CodeQL CLI 2.27.7, which addresses the corresponding\n[GHSA-xxjw-29hm-5vc9](https://redirect.github.com/github/codeql-cli-binaries/security/advisories/GHSA-xxjw-29hm-5vc9)\nadvisory, or later is used. Default Setup and custom workflows which do\nnot set the `tools` input will automatically use this or a later\nversion. For custom workflows which set the `tools` input, we recommend\nremoving it to allow the CodeQL Action to automatically select the\nlatest release or ensuring that the input is configured so that at least\nCodeQL CLI 2.27.7 is used.\n- Update default CodeQL bundle version to\n[2.27.7](https://redirect.github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.7).\n\n</details>\n\n<details>\n<summary>googleapis/release-please-action</summary>\n\n###\n[`v5.0.4`](https://redirect.github.com/googleapis/release-please-action/releases/tag/v5.0.4)\n\n[Compare\nSource](https://redirect.github.com/googleapis/release-please-action/compare/v5.0.3...v5.0.4)\n\n##### Bug Fixes\n\n- bump release-please from 17.12.0 to 17.13.1\n([#&#8203;1240](https://redirect.github.com/googleapis/release-please-action/issues/1240))\n([fb8bace](https://redirect.github.com/googleapis/release-please-action/commit/fb8bace8fcd5beafb16e7b782f033f8262222e42))\n\n###\n[`v5.0.3`](https://redirect.github.com/googleapis/release-please-action/releases/tag/v5.0.3)\n\n[Compare\nSource](https://redirect.github.com/googleapis/release-please-action/compare/v5.0.2...v5.0.3)\n\n##### Bug Fixes\n\n- build dist\n([#&#8203;1235](https://redirect.github.com/googleapis/release-please-action/issues/1235))\n([a43de82](https://redirect.github.com/googleapis/release-please-action/commit/a43de82c9a7536a4b9afdd52ae6d494da68705e8))\n\n</details>\n\n<details>\n<summary>marocchino/sticky-pull-request-comment</summary>\n\n###\n[`v4.0.2`](https://redirect.github.com/marocchino/sticky-pull-request-comment/releases/tag/v4.0.2)\n\n[Compare\nSource](https://redirect.github.com/marocchino/sticky-pull-request-comment/compare/v4.0.1...v4.0.2)\n\n#### What's Changed\n\n- fix: report HTTP status when API error message is empty by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1825](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1825)\n\n**Full Changelog**:\n<https://github.com/marocchino/sticky-pull-request-comment/compare/v4.0.1...v4.0.2>\n\n###\n[`v4.0.1`](https://redirect.github.com/marocchino/sticky-pull-request-comment/releases/tag/v4.0.1)\n\n[Compare\nSource](https://redirect.github.com/marocchino/sticky-pull-request-comment/compare/v4.0.0...v4.0.1)\n\n#### What's Changed\n\n- build(deps-dev): Bump the dev-dependencies group across 1 directory\nwith 4 updates by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1823](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1823)\n- Replace\n[@&#8203;actions/glob](https://redirect.github.com/actions/glob) with\nnode:fs glob by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1824](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1824)\n\n**Full Changelog**:\n<https://github.com/marocchino/sticky-pull-request-comment/compare/v4.0.0...v4.0.1>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - On day 1 of the month, every 3 months (`* * 1 */3 *`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get\n[config\nhelp](https://redirect.github.com/renovatebot/renovate/discussions) if\nthat's undesired.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/miracum/fhir-pseudonymizer).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40Ny4xIiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuNDcuMSJ9-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-26T21:26:18Z",
+          "tree_id": "0a78e5d029e168b73dd71355a56f81cce1d77933",
+          "url": "https://github.com/miracum/fhir-pseudonymizer/commit/e84bbec3474fc2e59b0bc91ed34ad2fbe13903c7"
+        },
+        "date": 1798320944033,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizationBenchmarks.AnonymizeLargeBundleWithComplexConfig",
+            "value": 111044841.68571427,
+            "unit": "ns",
+            "range": "± 804719.5467753574"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseAnonymizationYamlFromString",
+            "value": 1630484.495888158,
+            "unit": "ns",
+            "range": "± 36128.90441262803"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Encrypt",
+            "value": 2790.7544268290203,
+            "unit": "ns",
+            "range": "± 27.112394444580023"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.HmacSha256",
+            "value": 1343.554618542011,
+            "unit": "ns",
+            "range": "± 4.099810283394929"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseHipaaAnonymizationYamlFromString",
+            "value": 21281299.38671875,
+            "unit": "ns",
+            "range": "± 353536.8903688074"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Decrypt",
+            "value": 1899.968754196167,
+            "unit": "ns",
+            "range": "± 20.20800816628191"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.Blake3",
+            "value": 154.46728880588824,
+            "unit": "ns",
+            "range": "± 1.2178981749353073"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 829997113.3333334,
+            "unit": "ns",
+            "range": "± 6401042.68724919"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 1905514251,
+            "unit": "ns",
+            "range": "± 8509250.84689522"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 814281270.3333334,
+            "unit": "ns",
+            "range": "± 5851737.48177149"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 2059656336,
+            "unit": "ns",
+            "range": "± 36782033.68595294"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 823902300.6666666,
+            "unit": "ns",
+            "range": "± 8616887.040328272"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 1468473568.6666667,
+            "unit": "ns",
+            "range": "± 8897541.221125886"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 111247304.66666667,
+            "unit": "ns",
+            "range": "± 18799433.186006334"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 374359415.3333333,
+            "unit": "ns",
+            "range": "± 3997137.0309141683"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 112085274.33333333,
+            "unit": "ns",
+            "range": "± 3145005.7410173886"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 439044659.6666667,
+            "unit": "ns",
+            "range": "± 6374162.542749779"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 108855226.33333333,
+            "unit": "ns",
+            "range": "± 13995579.754013848"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 250668887.33333334,
+            "unit": "ns",
+            "range": "± 3507138.425036333"
           }
         ]
       }
