@@ -11,14 +11,14 @@
 
   <ItemGroup>
     <PackageReference Include="BlazorMonaco" Version="3.5.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
     <PackageReference
       Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer"
-      Version="11.0.0"
+      Version="11.0.1"
       PrivateAssets="all"
     />
-    <PackageReference Include="Hl7.Fhir.R4" Version="6.9.0" />
-    <PackageReference Include="Hl7.Fhir.Base" Version="6.9.0" />
+    <PackageReference Include="Hl7.Fhir.R4" Version="6.10.0" />
+    <PackageReference Include="Hl7.Fhir.Base" Version="6.10.0" />
     <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="Ensure.That" Version="10.1.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
