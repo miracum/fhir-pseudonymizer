@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798318907631,
+  "lastUpdate": 1798318971301,
   "repoUrl": "https://github.com/miracum/fhir-pseudonymizer",
   "entries": {
     "Benchmark": [
@@ -10332,6 +10332,144 @@ window.BENCHMARK_DATA = {
             "value": 271076145.6666667,
             "unit": "ns",
             "range": "± 20966595.70638787"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "29139614+renovate[bot]@users.noreply.github.com",
+            "name": "renovate[bot]",
+            "username": "renovate[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "d141d88e7738899fa5077646af973e037174e894",
+          "message": "chore(deps): update marocchino/sticky-pull-request-comment action to v4 (#506)\n\n> [!IMPORTANT]\nMend-hosted Renovate will be moving to a proxy for Maven Central in\nearly 2027.\n>\n>Learn more [about why we're making the change, and the dates we're\ncurrently targeting in the announcement\nthread](https://redirect.github.com/renovatebot/renovate/discussions/48599).\n<hr>\n\nThis PR contains the following updates:\n\n| Package | Type | Update | Change | Pending |\n|---|---|---|---|---|\n|\n[marocchino/sticky-pull-request-comment](https://redirect.github.com/marocchino/sticky-pull-request-comment)\n| action | major | `v3.0.5` → `v4.0.0` | `v4.0.2` (+1) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>marocchino/sticky-pull-request-comment</summary>\n\n###\n[`v4.0.0`](https://redirect.github.com/marocchino/sticky-pull-request-comment/releases/tag/v4.0.0)\n\n[Compare\nSource](https://redirect.github.com/marocchino/sticky-pull-request-comment/compare/v3.0.5...v4.0.0)\n\n#### ⚠️ Breaking changes\n\nContradictory or invalid inputs that v3 silently ignored now fail the\nstep with a clear error. Workflows using any of the following need to be\nupdated before moving to `@v4`.\n\n##### `append` only works with the update modes\n([#&#8203;1813](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1813))\n\n`append` only makes sense when the existing comment is updated in place\n(the default mode or `only_update`). These combinations now fail:\n\n| Inputs | Error |\n| ------------------------------- |\n------------------------------------------------------------------- |\n| `append` + `recreate` | `append and recreate cannot be set to true\nsimultaneously` |\n| `append` + `hide_and_recreate` | `append and hide_and_recreate cannot\nbe set to true simultaneously` |\n| `append` + `delete` | `append and delete cannot be set to true\nsimultaneously` |\n| `append` + `hide` | `append and hide cannot be set to true\nsimultaneously` |\n| `append` + `only_create` | `append and only_create cannot be set to\ntrue simultaneously` |\n| `append` + `skip_unchanged` | `append and skip_unchanged cannot be set\nto true simultaneously` |\n| `hide_details` without `append` | `hide_details requires append to be\nset to true` |\n\n##### `hide_classify` is validated\n([#&#8203;1818](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1818))\n\nIt must be one of `ABUSE`, `DUPLICATE`, `LOW_QUALITY`, `OFF_TOPIC`,\n`OUTDATED`, `RESOLVED`, `SPAM` (uppercase). Lowercase or unknown values\nwere already rejected by the GitHub API when hiding. They now fail up\nfront, **even when `hide` / `hide_and_recreate` aren't set**.\n\n##### `ignore_empty` no longer blocks `delete` / `hide`\n([#&#8203;1813](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1813))\n\nWith `ignore_empty: true` and an empty message, `delete` and `hide` used\nto do nothing. They now delete or hide the comment as requested.\n\n#### ✨ Features\n\n- `comment_id` input to target a specific comment by GraphQL node ID,\nplus `created_comment_node_id` / `previous_comment_node_id` outputs.\n`previous_comment_id` is deprecated in favor of\n`previous_comment_node_id`\n([#&#8203;1811](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1811))\n- `hide_classify` accepts the new `LOW_QUALITY` classifier\n([#&#8203;1818](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1818))\n\n#### 🐛 Fixes\n\n- File content embedded via `{{{content}}}` is inserted literally.\nPreviously `$&`, `$$`, etc. in the file were interpreted as replacement\npatterns\n([#&#8203;1810](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1810))\n- Errors are reported once, non-`Error` exceptions no longer pass\nsilently, and invalid inputs (e.g. `append: yes`) are reported as a step\nfailure instead of crashing\n([#&#8203;1819](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1819),\n[#&#8203;1820](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1820))\n- Warnings when `path` matches no files, or when `message` has no\n`{{{content}}}` placeholder so the file content is ignored\n([#&#8203;1819](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1819))\n\n#### 📝 Other\n\n- Input/output docs refreshed\n([#&#8203;1817](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1817))\n- Runtime is still `node24`. GitHub Actions doesn't support `node26`\nyet, and tooling is aligned to Node 24.24\n([#&#8203;1816](https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1816))\n\n#### What's Changed\n\n- build(deps-dev): Bump\n[@&#8203;types/node](https://redirect.github.com/types/node) from 26.1.0\nto 26.1.1 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1736](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1736)\n- build(deps-dev): Bump vitest from 4.1.9 to 4.1.10 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1733](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1733)\n- build(deps-dev): Bump\n[@&#8203;biomejs/biome](https://redirect.github.com/biomejs/biome) from\n2.5.2 to 2.5.3 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1734](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1734)\n- build(deps-dev): Bump vitest from 4.1.10 to 4.1.11 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1753](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1753)\n- build(deps-dev): Bump\n[@&#8203;types/node](https://redirect.github.com/types/node) from 26.1.1\nto 26.3.0 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1757](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1757)\n- build(deps): Bump brace-expansion from 5.0.6 to 5.0.12 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1785](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1785)\n- build(deps-dev): Bump\n[@&#8203;biomejs/biome](https://redirect.github.com/biomejs/biome) from\n2.5.3 to 2.5.15 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1789](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1789)\n- build(deps-dev): Bump\n[@&#8203;types/node](https://redirect.github.com/types/node) from 26.3.0\nto 26.6.5 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1792](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1792)\n- build(deps-dev): Bump source-map-js from 1.2.1 to 1.2.2 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1794](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1794)\n- build(deps-dev): Bump vitest from 4.1.11 to 5.0.5 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1796](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1796)\n- build(deps): Bump undici from 6.27.0 to 6.29.1 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1804](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1804)\n- build(deps): Bump glob and rimraf by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1806](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1806)\n- ci: fail the job when npm run all fails by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1807](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1807)\n- build(deps-dev): Bump rollup from 4.62.2 to 4.70.0 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1802](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1802)\n- build(deps-dev): Bump js-yaml from 5.2.1 to 5.5.0 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1798](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1798)\n- fix(deps): Override minimatch to resolve Dependabot security alerts by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1808](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1808)\n- chore: Update biome.json $schema to 2.5.15 by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1809](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1809)\n- feat: Add comment_id input and node ID outputs by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1811](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1811)\n- fix: Insert file content literally into {{{content}}} placeholder by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1810](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1810)\n- chore: Clean up tooling configuration by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1812](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1812)\n- build(deps-dev): Bump the dev-dependencies group with 5 updates by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1814](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1814)\n- fix: Reject contradictory append options; let delete/hide work with\nignore_empty by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1813](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1813)\n- chore: Align Node.js tooling with the node24 action runtime by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1816](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1816)\n- build(deps-dev): Bump\n[@&#8203;octokit/graphql-schema](https://redirect.github.com/octokit/graphql-schema)\nfrom 15.26.1 to 16.0.0 by\n[@&#8203;dependabot](https://redirect.github.com/dependabot)\\[bot] in\n[#&#8203;1815](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1815)\n- docs: Refresh input and output descriptions by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1817](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1817)\n- feat: Validate hide_classify against the known classifiers by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1818](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1818)\n- fix: Report errors once and warn about ignored path content by\n[@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1819](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1819)\n- refactor: Read action inputs in getConfig() instead of at import time\nby [@&#8203;marocchino](https://redirect.github.com/marocchino) in\n[#&#8203;1820](https://redirect.github.com/marocchino/sticky-pull-request-comment/pull/1820)\n\n**Full Changelog**:\n<https://github.com/marocchino/sticky-pull-request-comment/compare/v3.0.5...v4.0.0>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - On day 1 of the month, every 3 months (`* * 1 */3 *`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update\nagain.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/miracum/fhir-pseudonymizer).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40Ny4xIiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuNDcuMSJ9-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-26T20:53:15Z",
+          "tree_id": "13ea2bcbe2a6aa06d1af333b6bda3f884c3d56da",
+          "url": "https://github.com/miracum/fhir-pseudonymizer/commit/d141d88e7738899fa5077646af973e037174e894"
+        },
+        "date": 1798318970243,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizationBenchmarks.AnonymizeLargeBundleWithComplexConfig",
+            "value": 81499335.39560439,
+            "unit": "ns",
+            "range": "± 325694.0643005054"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseAnonymizationYamlFromString",
+            "value": 1177294.4486979167,
+            "unit": "ns",
+            "range": "± 10968.03925781655"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Encrypt",
+            "value": 2264.327001953125,
+            "unit": "ns",
+            "range": "± 14.710099789868314"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.HmacSha256",
+            "value": 1003.5552125658307,
+            "unit": "ns",
+            "range": "± 1.3523357549768222"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.AnonymizerConfigurationBenchmarks.ParseHipaaAnonymizationYamlFromString",
+            "value": 14660798.78125,
+            "unit": "ns",
+            "range": "± 102971.39718708537"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.EncryptionBenchmarks.Decrypt",
+            "value": 1465.9326249636138,
+            "unit": "ns",
+            "range": "± 2.3983724936041453"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.HashingBenchmarks.Blake3",
+            "value": 241.42041021982828,
+            "unit": "ns",
+            "range": "± 1.5354675305407643"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 601445257,
+            "unit": "ns",
+            "range": "± 15077063.57009388"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-blake3\")",
+            "value": 1396941084.6666667,
+            "unit": "ns",
+            "range": "± 6053500.6060148645"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 586713873.6666666,
+            "unit": "ns",
+            "range": "± 24760907.514457874"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 1435018876.6666667,
+            "unit": "ns",
+            "range": "± 4569981.594862755"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 583901442.6666666,
+            "unit": "ns",
+            "range": "± 21934139.23515435"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"bundle\", Method: \"keep\")",
+            "value": 1037222166,
+            "unit": "ns",
+            "range": "± 874734.6262650175"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 91765077.66666667,
+            "unit": "ns",
+            "range": "± 33969698.79136391"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-blake3\")",
+            "value": 309067225.6666667,
+            "unit": "ns",
+            "range": "± 21864480.36928793"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 98366578,
+            "unit": "ns",
+            "range": "± 44256596.17318222"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"cryptoHash-hmacSha256\")",
+            "value": 359552996,
+            "unit": "ns",
+            "range": "± 27585397.786969904"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.ParseAndSerializeOnly(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 99006618,
+            "unit": "ns",
+            "range": "± 42301147.35017937"
+          },
+          {
+            "name": "FhirPseudonymizer.Benchmarks.LargeProvenanceBenchmarks.DeIdentify(ResourceCount: 50000, Shape: \"provenance\", Method: \"keep\")",
+            "value": 204554837.66666666,
+            "unit": "ns",
+            "range": "± 23299686.24828271"
           }
         ]
       }
